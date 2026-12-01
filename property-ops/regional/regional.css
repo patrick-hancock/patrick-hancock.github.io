@@ -99,6 +99,7 @@ ul.histl p { margin: 3px 0; max-width: 80ch; }
 .mpsel:has(li.mpdi:nth-child(16):target) g.pts > g:nth-child(16) .mk, .mpsel:has(li.mpdi:nth-child(16):target) ul.mpch > li:nth-child(16) a { stroke: var(--ink); stroke-width: 3; border-color: var(--ink); font-weight: 600; }
 /* Repairs & Service and Staffing (Kestrel regional rebuild Phase 5, contract v2 sections 6 and 7). */
 svg.chart.diverging-bar.rsbars { min-width: 0; max-width: 560px; }
+.rshm { min-width: 0; max-width: 100%; }
 .rshm .hm svg.chart { min-width: 1710px; }  /* full category labels (RS-7) need 140 px columns; the box scrolls sideways */
 .rsprio .hl, #signals > .hl { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 4px; }
 .rsprio p, #open p, #signals p { max-width: 80ch; }
@@ -164,3 +165,25 @@ ul.redl .pl { color: var(--ink-2); }
 .resel:has(li.redi:nth-child(13):target) g.rows > g:nth-child(13) .mk, .resel:has(li.redi:nth-child(13):target) ul.rech > li:nth-child(13) a { stroke: var(--ink); stroke-width: 3; border-color: var(--ink); font-weight: 600; }
 .resel:has(li.redi:nth-child(14):target) g.rows > g:nth-child(14) .mk, .resel:has(li.redi:nth-child(14):target) ul.rech > li:nth-child(14) a { stroke: var(--ink); stroke-width: 3; border-color: var(--ink); font-weight: 600; }
 .hc b.flag { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }  /* weakest stage: bold and underlined, not colour alone (contract section 2) */
+
+/* Shared Institutional Ledger link ink & Editorial Ledger Rule Strip (2026-12-01 polish) */
+main a.nm { color: var(--ink); text-decoration: none; }
+main a.nm:hover { text-decoration: underline; }
+section.sec { min-width: 0; }
+.ed-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 12px 0; margin: 12px 0 18px; }
+.ed-k { padding: 0 16px; border-left: 1px solid var(--rule); min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.ed-k:first-child { border-left: 0; padding-left: 0; }
+.ed-k:last-child { padding-right: 0; }
+.ed-k-lbl { font-size: 11.5px; letter-spacing: .06em; font-variant: all-small-caps; color: var(--ink-2); line-height: 1.3; }
+.ed-k-val { font: 600 26px/1.15 var(--serif, Georgia, serif); color: var(--ink); margin: 4px 0 3px; font-variant-numeric: tabular-nums; }
+.ed-k-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+@media (max-width: 860px) {
+  .ed-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  .ed-k:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .ed-k:nth-child(n + 3) { border-top: 1px solid var(--rule); padding-top: 12px; }
+}
+@media (max-width: 460px) {
+  .ed-strip { grid-template-columns: minmax(0, 1fr); }
+  .ed-k { border-left: 0; padding: 10px 0 0; border-top: 1px solid var(--rule); }
+  .ed-k:first-child { border-top: 0; padding-top: 0; }
+}
