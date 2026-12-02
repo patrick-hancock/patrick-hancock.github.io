@@ -5,18 +5,55 @@
 .theme-pm main a { color: var(--fg-accent); text-underline-offset: 0.2em; } /* main only: the header Contact button keeps its own colours (axe, R5.T15) */
 .theme-pm main a:hover { color: var(--fg-accent-hover); }
 
-/* Hero: compact and text-only. */
-.theme-pm [data-section="hero"] > h1 { max-width: 30ch; text-wrap: balance; }
-.theme-pm [data-section="hero"] > p { max-width: 64ch; font-size: var(--text-lg); line-height: var(--leading-lg); }
-.theme-pm [data-section="hero"] { padding-bottom: var(--space-5); }
+/* Hero: concise executive positioning + full-width architectural portfolio footprint ledger. */
+.theme-pm [data-section="hero"] { padding-top: var(--space-3); padding-bottom: var(--space-4); }
+.theme-pm [data-hero-copy] > h1 { max-width: 34ch; text-wrap: balance; }
+.theme-pm [data-hero-copy] > p { max-width: 68ch; font-size: var(--text-base); line-height: var(--leading-base); color: var(--fg-muted); margin-top: var(--space-2); }
+@media (min-width: 768px) { .theme-pm [data-hero-copy] > p { font-size: var(--text-lg); line-height: var(--leading-lg); } }
+
+/* Architectural 4-column portfolio ledger: hairline dividers, serif numerals, no boxed cards. */
+.theme-pm [data-footprint] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-4); margin-top: var(--space-4); padding-block: var(--space-4); border-top: 2px solid var(--fg-default); border-bottom: 1px solid var(--ui-border-strong); }
+@media (min-width: 900px) {
+  .theme-pm [data-footprint] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .theme-pm [data-footprint] > li { padding-inline: var(--space-4); }
+  .theme-pm [data-footprint] > li:first-child { padding-left: 0; }
+  .theme-pm [data-footprint] > li:last-child { padding-right: 0; }
+  .theme-pm [data-footprint] > li + li { border-left: 1px solid var(--border-subtle); }
+}
+.theme-pm [data-fp-cat] { font-size: 0.75rem; line-height: 1.3; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-accent); }
+.theme-pm [data-fp-fig] { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.15; color: var(--fg-default); margin-top: 4px; }
+.theme-pm [data-fp-detail] { margin-top: 6px; font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--fg-muted); }
+
+/* Primary accent CTA used in hero and Kestrel Valley showcase. */
+.theme-pm [data-kestrel-cta] { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-inline: var(--space-4); background: var(--fill-accent); color: var(--fg-on-accent); border-radius: var(--radius); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+.theme-pm [data-kestrel-cta]:hover { background: var(--fill-accent-hover); color: var(--fg-on-accent); }
+
+/* Flagship Kestrel Valley Residential showcase (full-width editorial card; Rental Insights dropped). */
+.theme-pm [data-section="projects"] { padding-block: var(--space-5); }
+.theme-pm [data-kestrel-card] { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); padding: var(--space-4); background: var(--bg-surface); border: 1px solid var(--ui-border-strong); border-radius: var(--radius); align-items: center; }
+@media (min-width: 900px) { .theme-pm [data-kestrel-card] { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr); padding: var(--space-5); gap: var(--space-6); } }
+.theme-pm [data-kestrel-eyebrow] { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 600; color: var(--fg-accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--space-1); }
+.theme-pm [data-kestrel-copy] h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: var(--leading-xl); color: var(--fg-default); margin-bottom: var(--space-1); }
+.theme-pm [data-kestrel-copy] h3 { font-size: var(--text-base); line-height: var(--leading-base); font-weight: 600; color: var(--fg-muted); margin-bottom: var(--space-2); }
+.theme-pm [data-kestrel-copy] > p { font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--fg-muted); max-width: 54ch; }
+.theme-pm [data-kestrel-meta] { margin-top: var(--space-3); font-weight: 600; color: var(--fg-default) !important; }
+.theme-pm [data-kestrel-seats] { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.theme-pm [data-kestrel-seats] li { padding: 3px var(--space-2); font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--fg-default); background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.theme-pm [data-kestrel-actions] { margin-top: var(--space-4); }
+.theme-pm [data-kestrel-preview] { margin: 0; }
+.theme-pm [data-kestrel-preview] a { display: block; border: 1px solid var(--ui-border-strong); border-radius: var(--radius); overflow: hidden; transition: transform 0.15s ease, border-color 0.15s ease; }
+.theme-pm [data-kestrel-preview] a:hover { transform: translateY(-2px); border-color: var(--fg-accent); }
+.theme-pm [data-kestrel-preview] img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .theme-pm [data-kestrel-preview] a { transition: none; } }
 
 /* Experience: three featured roles with the strongest hierarchy, then compact earlier rows. */
+.theme-pm [data-section="experience"] { padding-block: var(--space-5); }
 .theme-pm [data-section="experience"] h3 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: var(--leading-lg); }
-.theme-pm [data-roles="featured"] { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); margin-bottom: var(--space-5); }
+.theme-pm [data-roles="featured"] { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); margin-bottom: var(--space-4); }
 @media (min-width: 900px) { .theme-pm [data-roles="featured"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .theme-pm [data-roles="featured"] > li { padding-top: var(--space-3); border-top: 2px solid var(--fg-default); }
 .theme-pm [data-roles="featured"] > li > p:nth-of-type(1) { margin-bottom: var(--space-2); font-size: var(--text-sm); color: var(--fg-muted); }
-.theme-pm [data-roles="featured"] > li > p:nth-of-type(2) { max-width: 60ch; }
+.theme-pm [data-roles="featured"] > li > p:nth-of-type(2) { max-width: 60ch; font-size: var(--text-sm); line-height: var(--leading-sm); }
 .theme-pm [data-section="experience"] > h3 { font-size: var(--text-base); line-height: var(--leading-base); margin-bottom: var(--space-2); }
 .theme-pm [data-roles="earlier"] > li { display: grid; gap: var(--space-1) var(--space-4); grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2); border-top: 1px solid var(--border-subtle); font-size: var(--text-sm); line-height: var(--leading-sm); }
 @media (min-width: 768px) { .theme-pm [data-roles="earlier"] > li { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
@@ -24,13 +61,8 @@
 .theme-pm [data-roles="earlier"] strong { display: block; font-size: var(--text-base); line-height: var(--leading-base); color: var(--fg-default); }
 .theme-pm [data-roles="earlier"] > li > p:first-child { color: var(--fg-muted); }
 
-/* Selected results: three compact blocks, figure first. */
-.theme-pm [data-section="results"] ul { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-.theme-pm [data-section="results"] li { padding: var(--space-3) var(--space-4) var(--space-4); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
-.theme-pm [data-section="results"] h3 span { display: block; }
-.theme-pm [data-section="results"] h3 span:first-child { font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: var(--leading-xl); color: var(--fg-default); }
-.theme-pm [data-section="results"] h3 span:last-child { margin-top: var(--space-1); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 600; color: var(--fg-default); }
-.theme-pm [data-section="results"] li > p { margin-top: var(--space-1); font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--fg-muted); }
+/* Portfolio map section spacing. */
+.theme-pm [data-section="portfolio"] { padding-block: var(--space-5); }
 
 /* Resume download at the right end of the breadcrumb row (Patrick, 2026-11-23). Below 768 px it sits under the
    breadcrumbs. The breadcrumb partial is shared, so the link lives in this page and is positioned here. */
@@ -42,22 +74,6 @@
   /* top: main's padding (48) + breadcrumb list offset (24) - half the 8 px height difference (button 32, row 24). */
   .theme-pm [data-resume-top] { position: absolute; top: calc(var(--space-6) + 20px); right: var(--page-margin); margin: 0; }
   .theme-pm main:has(> [data-resume-top]) .breadcrumbs { padding-right: 13rem; }
-}
-
-/* Layout: content column plus the property projects panel, which stays in view while scrolling on wide screens
-   (Patrick, 2026-11-23). Narrower than 1200 px, the panel follows the content as a normal block. */
-.theme-pm [data-pm-layout] { display: grid; grid-template-columns: minmax(0, 1fr); }
-.theme-pm [data-pm-main] > [data-section="hero"] { padding-top: var(--space-6); } /* first child of the column, so .section:first-child would zero it */
-.theme-pm [data-section="projects"] > div { padding: var(--space-4); background: var(--bg-surface); border: 1px solid var(--ui-border-strong); border-radius: var(--radius); }
-.theme-pm [data-section="projects"] h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: var(--leading-lg); margin-bottom: var(--space-3); }
-.theme-pm [data-section="projects"] li { padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }
-.theme-pm [data-section="projects"] li + li { margin-top: var(--space-3); }
-.theme-pm [data-section="projects"] h3 { font-size: var(--text-base); line-height: var(--leading-base); font-weight: 600; margin-bottom: var(--space-1); }
-.theme-pm [data-section="projects"] h3 a { text-decoration: underline; }
-.theme-pm [data-section="projects"] p { font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--fg-muted); }
-@media (min-width: 1200px) {
-  .theme-pm [data-pm-layout] { grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--space-6); align-items: start; }
-  .theme-pm [data-section="projects"] { position: sticky; top: 88px; margin-top: var(--space-6); padding-top: 0; border-top: 0; } /* starts level with the headline, clear of the resume button */
 }
 
 /* Property management resume page (resume-property-management.html, D-043): heading and Download PDF button on one line

@@ -18,8 +18,8 @@
 .pmm-cap { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: var(--leading-lg); margin-bottom: var(--space-2); }
 
 /* Height is reserved before Leaflet starts, so the box never collapses (spec 7). */
-.pmm-map { position: relative; height: 320px; border: 1px solid var(--ui-border-strong); border-radius: var(--radius); background: var(--bg-surface); overflow: hidden; font-family: var(--font-body); z-index: 0; scroll-margin-top: 88px; }
-@media (min-width: 768px) { .pmm-map { height: 400px; } }
+.pmm-map { position: relative; height: 260px; border: 1px solid var(--ui-border-strong); border-radius: var(--radius); background: var(--bg-surface); overflow: hidden; font-family: var(--font-body); z-index: 0; scroll-margin-top: 88px; }
+@media (min-width: 768px) { .pmm-map { height: 300px; } }
 .pmm-fallback { position: absolute; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: var(--space-4); margin: 0; text-align: center; color: var(--fg-muted); background: var(--bg-surface); }
 .pmm-fallback[hidden] { display: none; }
 
