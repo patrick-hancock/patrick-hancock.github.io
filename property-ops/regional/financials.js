@@ -1,8 +1,8 @@
 document.getElementById("openScope").addEventListener("click", () => document.getElementById("scopeDlg").showModal());
 
 const D = JSON.parse(document.getElementById("fin-data").textContent);
-const N = D.months.length; // 36
-const M_CUR = N - 1;       // 35 (2026-10)
+const N = D.months.length; // months of ledger in fin-data
+const M_CUR = N - 1;       // the report month (latest in the ledger)
 const MINUS = "−";
 const GROUPS = ["income", "payroll", "repairs", "contract_services", "utilities", "marketing", "administrative", "taxes_insurance"];
 const EXP_GROUPS = GROUPS.slice(1);
@@ -16,10 +16,15 @@ const ACC = {}; D.accts.forEach(a => ACC[a.a] = a);
 const PN = {}, UN = {}, PTYPE = {}, PMKT = {};
 D.props.forEach(p => { PN[p.id] = p.name; UN[p.id] = p.units; PTYPE[p.id] = p.type; PMKT[p.id] = p.market; });
 const ALL_IDS = D.props.map(p => p.id);
+const NC = ALL_IDS.length; // number of communities, shown as "All NC communities"
 
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const sum = a => a.reduce((s,v)=>s+v, 0);
 const mm = i => D.months[i].slice(5,7) + "/" + D.months[i].slice(2,4);
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mon = i => MON[+D.months[i].slice(5,7) - 1];
+const monY = i => mon(i) + " " + D.months[i].slice(0,4); // "Oct 2026"
+const qLbl = () => D.months[M_CUR-2].slice(0,4) === D.months[M_CUR].slice(0,4) ? `${mon(M_CUR-2)}–${monY(M_CUR)}` : `${monY(M_CUR-2)}–${monY(M_CUR)}`;
 const fmtK = v => { const a = Math.abs(v)/1000; const s = a < 10 ? a.toFixed(1) : Math.round(a).toLocaleString(); return (v < 0 && a >= 0.05 ? MINUS : "") + "$" + s + "K"; };
 const fmtSK = v => (v >= 0 ? "+" : MINUS) + fmtK(Math.abs(v));
 const fmtUsd = v => (v < 0 ? MINUS : "") + "$" + Math.round(Math.abs(v)).toLocaleString();
@@ -66,7 +71,7 @@ function bkAt(ids, mIdx, apbIdx) { let s = 0; for (const id of ids) s += D.apb[i
 
 // Controls setup
 const propSel = document.getElementById("finProp");
-propSel.innerHTML = '<option value="ALL">All 14 communities</option>' +
+propSel.innerHTML = `<option value="ALL">All ${NC} communities</option>` +
   D.props.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${p.id}">${esc(p.name)} (${p.market})</option>`).join("");
 propSel.addEventListener("change", () => { S.cid = propSel.value; renderAll(); });
 document.getElementById("finReset").addEventListener("click", () => { S.cid = "ALL"; S.p = "1m"; propSel.value = "ALL"; syncPeriodPills(); renderAll(); });
@@ -93,8 +98,8 @@ document.querySelectorAll(".tab-btn").forEach(b => {
 function renderStrip() {
   const [lo, hi, len] = getRange();
   const ids = scopeIds();
-  const pLbl = {"1m":"Oct 2026", "1q":"Aug–Oct 2026", "1y":"Last 12 Months"}[S.p];
-  document.getElementById("finScopeTag").textContent = `${pLbl} · ${S.cid === "ALL" ? "All 14 Communities" : PN[S.cid]}`;
+  const pLbl = {"1m": monY(M_CUR), "1q": qLbl(), "1y": "Last 12 Months"}[S.p];
+  document.getElementById("finScopeTag").textContent = `${pLbl} · ${S.cid === "ALL" ? `All ${NC} Communities` : PN[S.cid]}`;
   document.getElementById("finReset").disabled = (S.cid === "ALL" && S.p === "1m");
 
   const noiA = noiRange(ids, lo, hi, 0), noiB = noiRange(ids, lo, hi, 1), noiLy = noiRange(ids, lo - 12, hi - 12, 0);
@@ -256,9 +261,12 @@ function renderTab1() {
   document.getElementById("f1Aging").innerHTML = `<svg class="ch-svg" viewBox="0 0 ${W} ${H}">${asvg}</svg>`;
 
   const over90Now = agVals[11][3], over90Start = agVals[0][3];
-  const top90 = D.props.map(p => [p.name, D.led[p.id][M_CUR][3] / 100]).filter(x => x[1] > 0).sort((a,b)=>b[1]-a[1]);
-  document.getElementById("f1AgingNote").innerHTML = `<b>90+ day delinquency surge:</b> Rose from <b>${fmtK(over90Start)}</b> in Nov 2025 to <b>${fmtK(over90Now)}</b> in Oct 2026` +
-    (top90.length ? ` — concentrated in ${top90.slice(0,3).map(x=>`<b>${esc(x[0])}</b> (${fmtK(x[1])})`).join(", ")}.` : ".");
+  const top90 = D.props.filter(p => ids.includes(p.id)).map(p => [p.name, D.led[p.id][M_CUR][3] / 100]).filter(x => x[1] > 0).sort((a,b)=>b[1]-a[1]);
+  const top3 = sum(top90.slice(0,3).map(x => x[1]));
+  // approved wording when the balance rose; the other two openings are proposed (2026-12-01) for scopes where it fell or held
+  const lead = over90Now > over90Start ? "<b>90+ day delinquency surge:</b> Rose" : (over90Now < over90Start ? "<b>90+ day past due:</b> Fell" : "<b>90+ day past due:</b> Unchanged");
+  document.getElementById("f1AgingNote").innerHTML = `${lead} from <b>${fmtK(over90Start)}</b> in ${monY(ms12[0])} to <b>${fmtK(over90Now)}</b> in ${monY(M_CUR)}` +
+    (top90.length && top3 >= over90Now / 2 ? ` — concentrated in ${top90.slice(0,3).map(x=>`<b>${esc(x[0])}</b> (${fmtK(x[1])})`).join(", ")}.` : ".");
 }
 
 function drawWaterfall(steps, onClick) {
@@ -475,7 +483,7 @@ function renderTab3() {
     document.getElementById("f3LeftCap").textContent = "Sorted largest expense category first. Vertical charcoal tick marks budget on each row.";
 
     // RIGHT: All 14 Communities Controllable Spend / Unit Stacked by Category
-    document.getElementById("f3RightTitle").textContent = "Controllable Spend Mix by Community (All 14)";
+    document.getElementById("f3RightTitle").textContent = `Controllable Spend Mix by Community (All ${NC})`;
     document.getElementById("f3RightMeta").textContent = "Dollars per unit · Dashed line = portfolio average";
     const segs = [
       ["payroll", "Payroll", "#3E5C6E"],
@@ -554,7 +562,7 @@ function renderTab3() {
     document.getElementById("f3LeftCap").textContent = `Last 12 months: ${fmtK(tAct)} actual against ${fmtK(tBud)} budget (${fmtSK(tBud - tAct)}).`;
 
     // RIGHT: 100% Horizontal Stacked Bar Chart of ALL 14 Communities
-    document.getElementById("f3RightTitle").textContent = "Bucket Mix by Community (All 14)";
+    document.getElementById("f3RightTitle").textContent = `Bucket Mix by Community (All ${NC})`;
     document.getElementById("f3RightMeta").textContent = "100% share of accounts 6010–7040 · Right margin shows $ / unit";
     document.getElementById("f3RightLeg").innerHTML = `<ul class="legend-row">${BKN.map(b=>`<li><span class="sw" style="background:${b[2]}"></span>${b[1]}</li>`).join("")}</ul>`;
     const mRows = D.props.map(p => {
@@ -666,7 +674,7 @@ function renderTab3() {
       </div>
     </div>`;
   };
-  document.getElementById("f3Chg").innerHTML = splitRow("Selected Period", cPer) + splitRow("3-Year Baseline", c36);
+  document.getElementById("f3Chg").innerHTML = splitRow("Selected Period", cPer) + splitRow(N % 12 ? `${N}-Month Baseline` : `${N / 12}-Year Baseline`, c36);
 }
 
 // ======================= TAB 4: VENDORS & CAPITAL PROJECTS =======================
@@ -797,7 +805,12 @@ function renderTab4() {
 
   const actProj = ps.filter(p => drawsIn(p.i, lo, hi)[0] > 0).sort((a,b) => b.b - a.b);
   if (!actProj.length) {
-    document.getElementById("f4CxProj").innerHTML = `<p class="status-txt">No CapEx projects drew funds in this period. Switch Period to <b>1 Year</b> to view completed 2025–26 projects.</p>`;
+    // approved sentence when the 1 Year view has projects for this selection; otherwise the first sentence only (proposed 2026-12-01)
+    const yr = ps.filter(p => drawsIn(p.i, M_CUR - 11, M_CUR)[0] > 0);
+    const done = yr.length && yr.every(p => p.e <= D.months[M_CUR] + "-31");
+    const yrs = `${D.months[M_CUR - 11].slice(0,4)}–${D.months[M_CUR].slice(2,4)}`;
+    document.getElementById("f4CxProj").innerHTML = `<p class="status-txt">No CapEx projects drew funds in this period.` +
+      (S.p !== "1y" && yr.length ? ` Switch Period to <b>1 Year</b> to view ${done ? "completed " : ""}${yrs} projects.` : "") + `</p>`;
     document.getElementById("f4CxDraws").innerHTML = "";
   } else {
     const W = 520, L = 195, R = 68, rH = 24, H = actProj.length * rH + 16;
@@ -893,7 +906,7 @@ function openAcctDrawer(acct, focusCid) {
     if (iv && iv.top) iv.top.forEach(r => invs.push({comm: PN[f[0]], inv: r[0], dt: r[1], ven: r[2], amt: r[4]/100}));
   });
 
-  showDrawer(`${acct} ${ACC[acct].name}`, `${focusCid ? PN[focusCid] : (S.cid === "ALL" ? "All 14 communities" : PN[S.cid])} · 12-Month Actual vs. Budget`, `
+  showDrawer(`${acct} ${ACC[acct].name}`, `${focusCid ? PN[focusCid] : (S.cid === "ALL" ? `All ${NC} communities` : PN[S.cid])} · 12-Month Actual vs. Budget`, `
     <ul class="legend-row"><li><span class="sw" style="background:#2B2A27;height:3px"></span>Actual</li><li><span class="sw" style="background:#5E5A51;height:2px;border-top:2px dashed #5E5A51"></span>Budget</li></ul>
     <svg class="ch-svg" viewBox="0 0 ${W} ${H}">${svg}</svg>
     <h3 style="font:600 15px var(--serif);margin:14px 0 8px">Variance Notes (${fls.length})</h3>

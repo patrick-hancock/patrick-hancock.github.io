@@ -1,7 +1,9 @@
 document.getElementById("openScope").addEventListener("click", () => document.getElementById("scopeDlg").showModal());
 
-const MP_ROWS = [{"id": "FAR-01", "name": "Lantern Row", "market": "Farmville", "type": "student", "units": 144, "occ": 87.5, "mkt": 91.6, "gap": -4.1, "ren": 56.3, "ren_peer": 58.9, "ren_gap": -2.6, "nopeer": false}, {"id": "WAY-01", "name": "Sawtooth Meadow", "market": "Waynesboro", "type": "garden", "units": 180, "occ": 93.3, "mkt": 97.0, "gap": -3.7, "ren": 47.5, "ren_peer": 51.0, "ren_gap": -3.5, "nopeer": false}, {"id": "BLA-01", "name": "Ridgeback Lofts", "market": "Blacksburg", "type": "student", "units": 192, "occ": 90.6, "mkt": 93.8, "gap": -3.2, "ren": 58.9, "ren_peer": 56.3, "ren_gap": 2.6, "nopeer": false}, {"id": "CHO-02", "name": "Ashgrove Mews", "market": "Charlottesville", "type": "mid-rise", "units": 168, "occ": 89.3, "mkt": 91.1, "gap": -1.8, "ren": 54.3, "ren_peer": 49.4, "ren_gap": 4.9, "nopeer": false}, {"id": "BLA-03", "name": "Ironweed Terrace", "market": "Blacksburg", "type": "garden", "units": 120, "occ": 92.5, "mkt": 93.8, "gap": -1.3, "ren": 48.7, "ren_peer": 51.0, "ren_gap": -2.3, "nopeer": false}, {"id": "WAY-02", "name": "Dovetail Court", "market": "Waynesboro", "type": "affordable senior", "units": 60, "occ": 96.7, "mkt": 97.0, "gap": -0.4, "ren": 81.4, "ren_peer": null, "ren_gap": 33.9, "nopeer": true}, {"id": "BLA-02", "name": "Harrow Glen", "market": "Blacksburg", "type": "garden", "units": 156, "occ": 94.2, "mkt": 93.8, "gap": 0.4, "ren": 51.0, "ren_peer": 48.7, "ren_gap": 2.3, "nopeer": false}, {"id": "CHO-01", "name": "Sumac Hollow", "market": "Charlottesville", "type": "garden", "units": 216, "occ": 92.6, "mkt": 91.1, "gap": 1.5, "ren": 52.6, "ren_peer": 48.7, "ren_gap": 3.8, "nopeer": false}, {"id": "LYN-02", "name": "Tinsmith Lofts", "market": "Lynchburg", "type": "mid-rise", "units": 84, "occ": 91.7, "mkt": 89.6, "gap": 2.1, "ren": 49.4, "ren_peer": 54.3, "ren_gap": -4.9, "nopeer": false}, {"id": "FAR-02", "name": "Briar Spur Townhomes", "market": "Farmville", "type": "townhome", "units": 96, "occ": 94.8, "mkt": 91.6, "gap": 3.2, "ren": 60.0, "ren_peer": null, "ren_gap": 3.7, "nopeer": true}, {"id": "LYN-01", "name": "Kettle Ridge", "market": "Lynchburg", "type": "garden", "units": 204, "occ": 94.6, "mkt": 89.6, "gap": 5.0, "ren": 58.7, "ren_peer": 48.7, "ren_gap": 10.0, "nopeer": false}, {"id": "CHO-04", "name": "Quarry Wren", "market": "Charlottesville", "type": "senior 55+", "units": 72, "occ": 97.2, "mkt": 91.1, "gap": 6.1, "ren": 80.8, "ren_peer": null, "ren_gap": 26.5, "nopeer": true}, {"id": "LYN-03", "name": "Hearthfield Place", "market": "Lynchburg", "type": "affordable", "units": 112, "occ": 96.4, "mkt": 89.6, "gap": 6.8, "ren": 74.1, "ren_peer": 70.6, "ren_gap": 3.5, "nopeer": false}, {"id": "CHO-03", "name": "Larch Commons", "market": "Charlottesville", "type": "affordable", "units": 120, "occ": 98.3, "mkt": 91.1, "gap": 7.2, "ren": 70.6, "ren_peer": 74.1, "ren_gap": -3.5, "nopeer": false}];
-let selId = "FAR-01";
+// every figure comes from the page's data block (views/regional/wire_market.py cube), built from views/data
+const MP = JSON.parse(document.getElementById("market-data").textContent);
+const MP_ROWS = MP.rows;
+let selId = MP.worst.id;  // open on the widest occupancy gap
 let mpFilter = "all";
 let mpSort = "gap";
 let mpAsc = true;
@@ -19,9 +21,9 @@ function statusFor(r) {
 }
 
 function actionFor(r) {
-  if (r.id === "FAR-01") return "Coordinate pricing/concessions review with Leasing & Resident Experience; widest occupancy shortfall in the portfolio (−4.1 pts vs. Farmville comps).";
+  if (r.id === MP.worst.id) return `Coordinate pricing/concessions review with Leasing & Resident Experience; widest occupancy shortfall in the portfolio (${fmtSgn(r.gap," pts")} vs. ${r.market} comps).`;
   if (r.gap < -1 && !r.nopeer && r.ren_gap < 0) return "Audit asking rents vs. local comps and review 90-day renewal outreach before concessions widen.";
-  if (r.gap < 0) return "Check unit availability, online pricing, and tour conversion against the 4 local market comps.";
+  if (r.gap < 0) return `Check unit availability, online pricing, and tour conversion against the ${MP.comps_n} local market comps.`;
   if (!r.nopeer && r.ren_gap < -2) return "Occupancy is healthy, but renewal conversion trails Kestrel peers—review renewal offers and maintenance sentiment.";
   if (r.nopeer) return "No comparable Kestrel peer for renewals; track occupancy directly against local market comps.";
   return "Outperforming local market occupancy; monitor asking rent headroom for upcoming renewals.";
@@ -29,15 +31,19 @@ function actionFor(r) {
 
 function renderScatter() {
   const W = 560, H = 320, L = 46, R = 540, T = 20, B = 276;
-  const xMin = -5.5, xMax = 7.5, yMin = -7, yMax = 11;
+  // the axes keep the approved range and widen only if a community falls outside it
+  const gx = MP_ROWS.map(r => r.gap), gy = MP_ROWS.filter(r => !r.nopeer && r.ren_gap !== null).map(r => r.ren_gap).concat([0]);
+  const xMin = Math.min(-5.5, Math.min(...gx) - 0.3), xMax = Math.max(7.5, Math.max(...gx) + 0.3);
+  const yMin = Math.min(-7, Math.min(...gy) - 0.3), yMax = Math.max(11, Math.max(...gy) + 0.3);
+  const ticks = (lo, hi, step) => { const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) t.push(v); return t; };
   const sx = v => L + (v - xMin) / (xMax - xMin) * (R - L);
   const sy = v => B - (v - yMin) / (yMax - yMin) * (B - T);
   let out = "";
-  [-4,-2,0,2,4,6].forEach(v => {
+  ticks(xMin, xMax, 2).forEach(v => {
     out += `<line x1="${sx(v).toFixed(1)}" x2="${sx(v).toFixed(1)}" y1="${T}" y2="${B}" class="${v===0?'zero':'grid'}"/>`;
     out += `<text x="${sx(v).toFixed(1)}" y="${B+15}" class="ax" text-anchor="middle">${v>0?'+'+v:v}</text>`;
   });
-  [-5,0,5,10].forEach(v => {
+  ticks(yMin, yMax, 5).forEach(v => {
     out += `<line x1="${L}" x2="${R}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" class="${v===0?'zero':'grid'}"/>`;
     out += `<text x="${L-6}" y="${sy(v)+4}" class="ax" text-anchor="end">${v>0?'+'+v:v}</text>`;
   });
@@ -89,7 +95,7 @@ function renderSpot() {
         <div class="lbl">Occupancy vs. Market</div>
         <div class="big" style="color:${r.gap<0?'var(--flag-text)':'var(--ok)'}">${r.occ.toFixed(1)}% <span style="font-size:15px">(${fmtSgn(r.gap,' pts')})</span></div>
         <div class="bar-trk"><div class="fill" style="left:0;width:${occW.toFixed(1)}%;background:${r.gap<0?'var(--flag)':'var(--ok)'}"></div><div class="ref" style="left:${mktW.toFixed(1)}%" title="Market comp: ${r.mkt}%"></div></div>
-        <div class="meta">Market comp: ${r.mkt.toFixed(1)}% (4 properties)</div>
+        <div class="meta">Market comp: ${r.mkt.toFixed(1)}% (${MP.comps_n} properties)</div>
       </div>
       ${renHtml}
     </div>
