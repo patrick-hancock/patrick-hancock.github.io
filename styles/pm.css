@@ -6,7 +6,7 @@
 .theme-pm main a:hover { color: var(--fg-accent-hover); }
 
 /* Hero: concise executive positioning + full-width architectural portfolio footprint ledger. */
-.theme-pm [data-section="hero"] { padding-top: var(--space-3); padding-bottom: var(--space-4); }
+.theme-pm [data-section="hero"] { border-top: 0; padding-top: var(--space-4); padding-bottom: var(--space-4); }
 .theme-pm [data-hero-copy] > h1 { max-width: 34ch; text-wrap: balance; }
 .theme-pm [data-hero-copy] > p { max-width: 68ch; font-size: var(--text-base); line-height: var(--leading-base); color: var(--fg-muted); margin-top: var(--space-2); }
 @media (min-width: 768px) { .theme-pm [data-hero-copy] > p { font-size: var(--text-lg); line-height: var(--leading-lg); } }
