@@ -1,19 +1,35 @@
-/* Ledger style (D-043): warm paper, ink text, teal = healthy, rust = flagged. Light only.
-   Shared by views/regional, views/asset and views/owner. Link it as ../ledger.css. */
+/* Ledger style unified with portfolio theme-pm Granite palette (#E3E6E8 page, #EFF1F2 surface,
+   #0F1D31 navy ink/fills, #46505C muted, #735218 warm brass accent, Source Serif 4 + Inter).
+   Shared by views/regional, views/asset, views/owner and views/property. Link it as ../ledger.css. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../styles/fonts/source-serif-4-latin-wght.woff2") format("woff2-variations"), url("../styles/fonts/source-serif-4-latin-wght.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../styles/fonts/inter-latin-wght.woff2") format("woff2-variations"), url("../styles/fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
-  --paper: #FAF7F0;
-  --paper-2: #F3EEE2;
-  --ink: #2B2A27;
-  --ink-2: #5E5A51;
-  --rule: #DDD6C5;
-  --track: #E7E1D3;
-  --ok: #0F6E56;
-  --flag: #B5532F;
-  --note: #8A6D1F;
-  --flag-text: #A34A29;  /* badge text: --flag on --paper-2 is 4.27:1, this is 5.08:1 (OI-388, need 4.5) */
-  --note-text: #7D621B;  /* badge text: --note on --paper-2 is 4.23:1, this is 4.99:1 */
+  --paper: #E3E6E8;
+  --paper-2: #EFF1F2;
+  --ink: #0F1D31;
+  --ink-2: #46505C;
+  --rule: #C5CACE;
+  --track: #D2D7DC;
+  --ok: #145C4A;
+  --flag: #A84323;
+  --note: #7E5E22;
+  --flag-text: #963A1D;  /* badge text: 5.74:1 on #E3E6E8, 6.35:1 on #EFF1F2 */
+  --note-text: #735218;  /* warm brass accent: 5.68:1 on #E3E6E8, 6.28:1 on #EFF1F2 */
   --radius: 4px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
@@ -24,7 +40,7 @@ h2 { font-size: 17px; font-weight: 600; margin: 28px 0 6px; }
 .sub { color: var(--ink-2); font-size: 13px; margin: 0 0 16px; }
 nav.views { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--rule); background: var(--paper-2); font-size: 14px; }
 nav.views a { color: var(--ink); text-decoration: none; padding: 2px 0; }
-nav.views a[aria-current="page"] { font-weight: 600; border-bottom: 2px solid var(--ok); }
+nav.views a[aria-current="page"] { font-weight: 600; border-bottom: 2px solid var(--note-text); }
 .scroll { overflow-x: auto; }
 table.ledger { border-collapse: collapse; width: 100%; font-size: 14px; }
 table.ledger th { text-align: left; font-weight: 600; color: var(--ink-2); font-size: 12px; border-bottom: 1px solid var(--ink); padding: 6px 10px 6px 0; }
@@ -52,14 +68,14 @@ table.ledger td.num, table.ledger th.num { text-align: right; font-variant-numer
 .synbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; font-size: 12px; color: var(--ink-2); background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 5px 16px; }
 .synbar-back { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .synbar-back:hover { text-decoration: underline; }
-.synbar-back:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+.synbar-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 header.shell { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 header.shell .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
 header.shell .brand:hover { text-decoration: underline; }
-header.shell .brand:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+header.shell .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 header.shell nav.views { padding: 0; border: 0; background: none; gap: 4px 16px; }
 header.shell nav.views a, nav.pages a { color: var(--ink-2); text-decoration: none; padding: 4px 0; }
-header.shell nav.views a[aria-current="page"], nav.pages a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--ok); }
+header.shell nav.views a[aria-current="page"], nav.pages a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--note-text); }
 nav.pages { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
 .lead { border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin-bottom: 16px; }
 .lead .eyebrow { font-size: 13px; color: var(--ink-2); margin: 16px 0 0; }
@@ -93,7 +109,7 @@ table.stack tr.tot td { border-top: 2px solid var(--ink); font-weight: 600; }
 .nm { display: block; }
 .ty { display: block; font-size: 13px; color: var(--ink-2); }
 .lnk { display: inline-block; border: 1px solid var(--ink-2); border-radius: var(--radius); padding: 2px 8px; font-size: 13px; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.lnk:focus-visible, .close:focus-visible, nav a:focus-visible, .tablewrap:focus-visible, .ugrid:focus-visible, .hm:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+.lnk:focus-visible, .close:focus-visible, nav a:focus-visible, .tablewrap:focus-visible, .ugrid:focus-visible, .hm:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 details.more { margin: 8px 0; }
 details.more summary { cursor: pointer; color: var(--ink-2); }
 ul.folded { padding-left: 20px; }
@@ -101,12 +117,12 @@ ul.folded li { margin: 4px 0; }
 ul.folded .nm { display: inline; }
 .fn { margin-top: 32px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 8px; }
 .fn details.method summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 4px 0; }
-.fn details.method summary:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+.fn details.method summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .fn details.method p { margin: 6px 0 0; }
 .fn .synthetic { border: 0; margin: 4px 0 0; padding: 0; }
 /* drawer: opened by a link to its id (CSS :target, no script), closed by its Close link back to the row */
 aside.drawer { display: none; position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); background: #fff; border-left: 1px solid var(--ink);
-  box-shadow: -8px 0 24px rgba(43, 42, 39, .18); overflow: auto; padding: 16px; z-index: 10; font-size: 14px; }
+  box-shadow: -8px 0 24px rgba(15, 29, 49, .18); overflow: auto; padding: 16px; z-index: 10; font-size: 14px; }
 aside.drawer:target { display: block; }
 aside.drawer .close { display: inline-block; border: 1px solid var(--ink); border-radius: var(--radius); padding: 4px 10px; color: var(--ink); text-decoration: none; }
 aside.drawer h3 { font-size: 18px; margin: 8px 0 2px; }
@@ -126,8 +142,8 @@ svg.chart .mk.line, svg.chart line.mk { fill: none; stroke-width: 2; }
 svg.chart .mk.tick { stroke: var(--ink); stroke-width: 2; }
 svg.chart .mk.soft { fill-opacity: .08; stroke-width: 1; stroke-opacity: .5; }
 svg.chart .mk.s1 { fill-opacity: .25; } svg.chart .mk.s2 { fill-opacity: .55; } svg.chart .mk.s3 { fill-opacity: .9; }
-svg.chart .mk.neu.p0 { fill: var(--ink-2); } svg.chart .mk.neu.p1 { fill: #3E5C6E; } svg.chart .mk.neu.p2 { fill: var(--track); } svg.chart .mk.neu.p3 { fill: var(--track); }
-svg.chart .mk.flag.alt { fill: #C28B37; }
+svg.chart .mk.neu.p0 { fill: var(--ink-2); } svg.chart .mk.neu.p1 { fill: #26354C; } svg.chart .mk.neu.p2 { fill: var(--track); } svg.chart .mk.neu.p3 { fill: var(--track); }
+svg.chart .mk.flag.alt { fill: #7E5E22; }
 svg.chart .ml { fill: var(--ink); font-variant-numeric: tabular-nums; }
 svg.chart .ml.in { fill: #fff; } svg.chart .ml.in-dark { fill: var(--ink); } svg.chart .ml.small { font-size: 11px; }
 svg.chart .ax { fill: var(--ink-2); font-size: 11px; } svg.chart .rl { fill: var(--ink); }
@@ -170,7 +186,7 @@ svg.chart line.ref { stroke: var(--ink-2); stroke-dasharray: 3 3; }
   .foldlbl { display: block; order: 1; margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--ink-2); border-radius: var(--radius); text-align: center; cursor: pointer; color: var(--ink); font-size: 14px; }
   .foldbox:not(:checked) ~ .tablewrap tr.fold { display: none; }
   .foldbox:checked + .foldlbl .more-t, .foldbox:not(:checked) + .foldlbl .less-t { display: none; }
-  .foldbox:focus-visible + .foldlbl { outline: 2px solid var(--ok); outline-offset: 2px; }
+  .foldbox:focus-visible + .foldlbl { outline: 2px solid var(--ink); outline-offset: 2px; }
   aside.drawer { width: 100%; border-left: 0; }
 }
 .foldbox { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
@@ -196,8 +212,8 @@ ul.ulegend li { display: flex; align-items: center; gap: 6px; }
 .cell { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; border: 2px solid var(--ink-2); border-radius: 3px;
   font: 700 13px/1 var(--font); color: var(--ink); text-decoration: none; position: relative; }
 a.cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 1; }
-.cell.s-occupied, .cell.s-O { background: #DCEBE4; border-color: var(--ok); }
-.cell.s-expiring_60, .cell.s-E { background: #F6E7B4; border-color: var(--note); }
+.cell.s-occupied, .cell.s-O { background: #DCEBE5; border-color: var(--ok); }
+.cell.s-expiring_60, .cell.s-E { background: #EFE7D6; border-color: var(--note); }
 .cell.s-vacant_ready, .cell.s-R { background: #fff; border-color: var(--flag); border-style: dashed; }
-.cell.s-vacant_in_turn, .cell.s-T { background: #9A4524; border-color: #9A4524; color: #fff; }
+.cell.s-vacant_in_turn, .cell.s-T { background: #963A1D; border-color: #963A1D; color: #fff; }
 @media (max-width: 640px) { .ugrid .blocks { flex-wrap: nowrap; } .bblock { flex: none; } .ugrid .cell { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } .ugrid .cells { gap: 5px; } }

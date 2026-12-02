@@ -1,29 +1,45 @@
 /* Shared Editorial Ledger v2 Foundation (Property v2, Asset v2, Owner v2).
-   Extracted & standardized from views/regional/overview.css and financials.css.
+   Unified with portfolio theme-pm Granite palette (#E3E6E8 page, #EFF1F2 surface,
+   #0F1D31 navy ink/fills, #46505C muted, #735218 warm brass accent, Source Serif 4 + Inter).
    Link alongside ../ledger.css via shell.py (extra_css=["../editorial.css", "<view>.css"])
-   and apply class="ed-v2" on <body> or a view wrapper. All rules are scoped to .ed-v2
-   or .ed-* classes so legacy views remain unaffected. Light-only, WCAG AA >= 4.5:1 text. */
+   and apply class="ed-v2" on <body> or a view wrapper. Light-only, WCAG AA >= 4.5:1 text. */
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../styles/fonts/source-serif-4-latin-wght.woff2") format("woff2-variations"), url("../styles/fonts/source-serif-4-latin-wght.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../styles/fonts/inter-latin-wght.woff2") format("woff2-variations"), url("../styles/fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --ed-paper: #FAF8F4;
-  --ed-paper-2: #F3EFE6;
+  --ed-paper: #E3E6E8;
+  --ed-paper-2: #EFF1F2;
   --ed-surface: #FFFFFF;
-  --ed-ink: #2B2A27;
-  --ed-muted: #6B655D;        /* 5.43:1 on #FAF8F4, 5.02:1 on #F3EFE6, 5.76:1 on #FFFFFF */
-  --ed-rule: #E2DCD1;
-  --ed-track: #E7E1D3;
-  --ed-ok: #1F6E5A;           /* 5.76:1 on #FAF8F4, 5.33:1 on #F3EFE6, 6.11:1 on #FFFFFF */
-  --ed-ok-bg: #E2F0EB;
-  --ed-flag: #B5532F;         /* fill/border accent */
-  --ed-flag-text: #A34A29;    /* 5.55:1 on #FAF8F4, 5.13:1 on #F3EFE6, 4.94:1 on #F8E8E1 */
-  --ed-flag-bg: #F8E8E1;
-  --ed-amber: #C28B37;        /* fill/chart accent */
-  --ed-amber-dark: #9A6B16;   /* border/icon accent */
-  --ed-note-text: #755B14;    /* 6.07:1 on #FAF8F4, 5.61:1 on #F3EFE6, 5.56:1 on #F6EED9 */
-  --ed-note-bg: #F6EED9;
-  --ed-slate: #3E5C6E;
-  --ed-serif: "Source Serif 4", "Source Serif Pro", Georgia, Cambria, serif;
-  --ed-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ed-ink: #0F1D31;          /* 13.50:1 on #E3E6E8, 14.94:1 on #EFF1F2, 16.93:1 on #FFFFFF */
+  --ed-muted: #46505C;        /* 6.54:1 on #E3E6E8, 7.23:1 on #EFF1F2, 8.20:1 on #FFFFFF */
+  --ed-rule: #C5CACE;
+  --ed-track: #D2D7DC;
+  --ed-ok: #145C4A;           /* 6.30:1 on #E3E6E8, 6.97:1 on #EFF1F2, 6.41:1 on #DCEBE5 */
+  --ed-ok-bg: #DCEBE5;
+  --ed-flag: #A84323;         /* fill/border accent, 4.80:1 on #E3E6E8, 6.01:1 white on fill */
+  --ed-flag-text: #963A1D;    /* 5.74:1 on #E3E6E8, 6.35:1 on #EFF1F2, 5.75:1 on #F5E2DC */
+  --ed-flag-bg: #F5E2DC;
+  --ed-amber: #7E5E22;        /* warm brass chart/UI accent, 4.77:1 on #E3E6E8 */
+  --ed-amber-dark: #735218;   /* warm brass border/icon accent, 5.68:1 on #E3E6E8 */
+  --ed-note-text: #735218;    /* 5.68:1 on #E3E6E8, 6.28:1 on #EFF1F2, 5.79:1 on #EFE7D6 */
+  --ed-note-bg: #EFE7D6;
+  --ed-slate: #26354C;
+  --ed-serif: "Source Serif 4", Georgia, serif;
+  --ed-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ed-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
@@ -57,7 +73,7 @@
 .ed-v2 :focus-visible,
 .ed-drawer :focus-visible,
 .ed-dialog :focus-visible {
-  outline: 2px solid var(--ed-ok);
+  outline: 2px solid var(--ed-ink);
   outline-offset: 2px;
 }
 
@@ -217,7 +233,7 @@
 .ed-pill.active {
   background: var(--ed-ink);
   border-color: var(--ed-ink);
-  color: var(--ed-paper);
+  color: #EFF1F2;
   font-weight: 600;
 }
 
@@ -374,7 +390,7 @@ button.ed-kpi[aria-selected="true"] {
 .ed-tab[aria-selected="true"] {
   background: var(--ed-ink);
   border-color: var(--ed-ink);
-  color: var(--ed-paper);
+  color: #EFF1F2;
 }
 
 .ed-panel[hidden] { display: none; }
@@ -657,7 +673,7 @@ button.ed-kpi[aria-selected="true"] {
     left: 0;
     z-index: 2;
     background: var(--ed-surface);
-    box-shadow: 2px 0 4px rgba(43, 42, 39, .08);
+    box-shadow: 2px 0 4px rgba(15, 29, 49, .08);
   }
   .ed-table.sticky-first th:first-child,
   .ed-table.sticky-first tr.tot td:first-child {
@@ -673,7 +689,7 @@ button.ed-kpi[aria-selected="true"] {
 .ed-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(43, 42, 39, .40);
+  background: rgba(15, 29, 49, .40);
   z-index: 90;
   opacity: 0;
   pointer-events: none;
@@ -702,7 +718,7 @@ button.ed-kpi[aria-selected="true"] {
   transition: transform .22s ease, visibility .22s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: -8px 0 28px rgba(43, 42, 39, .18);
+  box-shadow: -8px 0 28px rgba(15, 29, 49, .18);
 }
 
 .ed-drawer.open {
@@ -801,7 +817,7 @@ button.ed-kpi[aria-selected="true"] {
   overflow-y: auto;
 }
 
-.ed-dialog::backdrop { background: rgba(43, 42, 39, .45); }
+.ed-dialog::backdrop { background: rgba(15, 29, 49, .45); }
 
 .ed-dialog h2 {
   font: 600 19px/1.25 var(--ed-serif);

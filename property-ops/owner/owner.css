@@ -332,7 +332,7 @@
 /* Secondary stacked segments (not class="mk " so check_shell mk == ml holds cleanly) */
 .pg-owner svg.chart .seg-con { fill: var(--ed-amber); }
 .pg-owner svg.chart .seg-rel { fill: var(--ed-slate); }
-.pg-owner svg.chart .seg-grad { fill: #5B574F; }
+.pg-owner svg.chart .seg-grad { fill: #46505C; }
 .pg-owner svg.chart .seg-oth { fill: var(--ed-track); stroke: var(--ed-rule); stroke-width: 0.5; }
 .pg-owner svg.chart .seg-io { fill: var(--ed-amber); }
 .pg-owner svg.chart .seg-ok { fill: var(--ed-ok); }

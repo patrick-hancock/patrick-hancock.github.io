@@ -414,7 +414,7 @@
 
 .pg-property .ugrid .cell:hover {
   transform: translateY(-1px);
-  box-shadow: 0 2px 5px rgba(43, 42, 39, .14);
+  box-shadow: 0 2px 5px rgba(15, 29, 49, .14);
 }
 
 .pg-property .ugrid .cell.is-dim {
@@ -467,7 +467,7 @@
 
 .pg-property .cell.s-vacant_in_turn .u-ntc {
   background: #fff;
-  color: #9A4524;
+  color: #963A1D;
 }
 
 @media (max-width: 640px) {

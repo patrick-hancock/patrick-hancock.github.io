@@ -1,17 +1,17 @@
-/* Kestrel Valley case study (work-property-ops.html) and technical write-up (work-property-ops-technical.html).
-   Matches theme-pm Granite tokens, Source Serif 4 display headings, and bridges into Kestrel's warm ledger palette
-   (#FAF7F0 paper, #DDD6C5 rule, #0F6E56 teal, #A34A29 rust, #755B14 ochre) inside product frames and KPI callouts.
+/* Kestrel Valley case study (work-property-ops) and technical write-up (work-property-ops-technical).
+   Uses theme-pm Granite tokens (#E3E6E8 page, #EFF1F2 surface, #0F1D31 navy, #46505C muted, #735218 warm brass,
+   Source Serif 4 display + Inter body) with WCAG AA semantic accents (#145C4A ok, #963A1D flag).
    Every rule sits under .kv so nothing leaks to other pages. */
 
 .kv {
   --kv-gap: var(--space-5);
-  --kv-paper: #FAF7F0;
-  --kv-paper-rule: #DDD6C5;
-  --kv-paper-ink: #2B2A27;
-  --kv-paper-muted: #5C584F;
-  --kv-ok: #0F6E56;
-  --kv-flag: #A34A29;
-  --kv-note: #755B14;
+  --kv-paper: var(--bg-surface);
+  --kv-paper-rule: var(--border-subtle);
+  --kv-paper-ink: var(--fg-default);
+  --kv-paper-muted: var(--fg-muted);
+  --kv-ok: #145C4A;
+  --kv-flag: #963A1D;
+  --kv-note: var(--fg-accent);
   color: var(--fg-default);
 }
 @media (min-width: 1024px) { .kv { --kv-gap: var(--space-6); } }
@@ -123,7 +123,7 @@
 .kv-causal__detail { margin: 0; font-size: 0.8125rem; color: var(--kv-paper-muted); }
 .kv-svg { display: block; width: 100%; height: auto; max-width: 280px; margin-top: var(--space-1); }
 .kv-svg__lbl { font-family: var(--font-body); font-size: 11px; fill: var(--kv-paper-muted); }
-.kv-svg__base { fill: #D6CFC0; }
+.kv-svg__base { fill: var(--border-subtle); }
 .kv-svg__ok { fill: var(--kv-ok); }
 .kv-svg__flag { fill: var(--kv-flag); }
 .kv-svg__ref { stroke: var(--kv-paper-muted); stroke-width: 1; stroke-dasharray: 2 2; }
@@ -258,7 +258,7 @@
   background: var(--bg-surface); color: var(--fg-default); border: 1px solid var(--ui-border-strong);
   font-size: var(--text-xs); padding: 0.45rem 0.75rem; min-height: 40px; cursor: pointer;
 }
-.kv-btn--ghost:hover { border-color: var(--fg-default); background: #FAF7F0; }
+.kv-btn--ghost:hover { border-color: var(--fg-default); background: var(--bg-page); }
 
 .kv-explorer--stage { margin-top: var(--space-2); }
 .kv-explorer--stage .kv-panel { padding: var(--space-4); gap: var(--space-5); }
@@ -317,7 +317,7 @@
 
 .kv-sidepanel {
   position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw);
-  background: #FAF8F4; color: var(--fg-default); border-left: 1px solid #DDD6C5;
+  background: var(--bg-page); color: var(--fg-default); border-left: 1px solid var(--border-subtle);
   box-shadow: -8px 0 28px rgba(15, 29, 49, 0.18); z-index: 100;
   display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform 0.2s ease;
@@ -326,15 +326,15 @@
 .kv-sidepanel[hidden] { display: none; }
 .kv-sidepanel__head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3);
-  padding: var(--space-4) var(--space-5); border-bottom: 1px solid #DDD6C5; background: #FFFFFF;
+  padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface);
 }
 .kv-sidepanel__head h2 { font-family: var(--font-serif); font-size: var(--text-xl); margin: 0; }
 .kv-sidepanel__close {
   min-width: 44px; min-height: 44px; padding: 0 0.9rem;
-  background: #FFFFFF; color: var(--fg-default); border: 1px solid var(--ui-border-strong);
+  background: var(--bg-surface); color: var(--fg-default); border: 1px solid var(--ui-border-strong);
   border-radius: 4px; font-weight: 600; font-size: var(--text-sm); cursor: pointer; flex: 0 0 auto;
 }
-.kv-sidepanel__close:hover { background: #F3EFE6; border-color: var(--fg-default); }
+.kv-sidepanel__close:hover { background: var(--bg-page); border-color: var(--fg-default); }
 .kv-sidepanel__body {
   padding: var(--space-4) var(--space-5) var(--space-6); overflow-y: auto; flex: 1 1 auto;
 }

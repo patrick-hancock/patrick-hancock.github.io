@@ -524,12 +524,12 @@
 }
 
 /* WCAG AA >= 5.1:1 light semantic tints with dark ink text */
-.pg-asset td.mx-flag-1 { background: #FBF0EB; color: var(--ed-ink); }
-.pg-asset td.mx-flag-2 { background: #F8E8E1; color: var(--ed-flag-text); font-weight: 600; }
-.pg-asset td.mx-flag-3 { background: #F3D9CE; color: #7C3318; font-weight: 700; }
-.pg-asset td.mx-ok-1 { background: #EEF6F3; color: var(--ed-ink); }
-.pg-asset td.mx-ok-2 { background: #E2F0EB; color: var(--ed-ok); font-weight: 600; }
-.pg-asset td.mx-ok-3 { background: #CEE7DE; color: #0B5542; font-weight: 700; }
+.pg-asset td.mx-flag-1 { background: #F7EAE6; color: var(--ed-ink); }
+.pg-asset td.mx-flag-2 { background: #F5E2DC; color: var(--ed-flag-text); font-weight: 600; }
+.pg-asset td.mx-flag-3 { background: #EED4CC; color: #7C3318; font-weight: 700; }
+.pg-asset td.mx-ok-1 { background: #E7F1ED; color: var(--ed-ink); }
+.pg-asset td.mx-ok-2 { background: #DCEBE5; color: var(--ed-ok); font-weight: 600; }
+.pg-asset td.mx-ok-3 { background: #CBE2D9; color: #0B5542; font-weight: 700; }
 .pg-asset td.mx-neu { background: var(--ed-surface); color: var(--ed-muted); }
 
 /* ---------------------------------------------------------------- Refi Cure Watchlist (debt.html) & Top Drivers (plan.html) */

@@ -1,28 +1,28 @@
 /* Financials: ported from docs/ui-variants/financials-mockup.html. Every rule is scoped under .pg-financials (the wrapper page_from_template adds) so it cannot restyle the shared shell or nav. */
-.pg-financials { --paper: #FAF7F0;
-  --paper-2: #F3EEE2;
-  --ink: #2B2A27;
-  --ink-2: #5E5A51;
-  --rule: #DDD6C5;
-  --track: #E7E1D3;
-  --ok: #0F6E56;
-  --ok-bg: #E2F0EB;
-  --flag: #B5532F;
-  --flag-text: #A34A29;
-  --flag-bg: #F8E8E1;
-  --note: #8A6D1F;
-  --note-bg: #F6EED9;
-  --bk-cn: #3E5C6E;
+.pg-financials { --paper: #E3E6E8;
+  --paper-2: #EFF1F2;
+  --ink: #0F1D31;
+  --ink-2: #46505C;
+  --rule: #C5CACE;
+  --track: #D2D7DC;
+  --ok: #145C4A;
+  --ok-bg: #DCEBE5;
+  --flag: #A84323;
+  --flag-text: #963A1D;
+  --flag-bg: #F5E2DC;
+  --note: #7E5E22;
+  --note-bg: #EFE7D6;
+  --bk-cn: #26354C;
   --bk-cb: #4F8A7B;
-  --bk-un: #C28B37;
-  --bk-ub: #B8A98F;
-  --g-pay: #3E5C6E;
-  --g-rep: #C28B37;
+  --bk-un: #7E5E22;
+  --bk-ub: #6E747C;
+  --g-pay: #26354C;
+  --g-rep: #7E5E22;
   --g-utl: #4F8A7B;
   --g-con: #8E6E53;
   --g-oth: #B0A48E;
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, Cambria, serif;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .pg-financials :focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
 .pg-financials .num { font-variant-numeric: tabular-nums; }
 .pg-financials .fav { color: var(--ok); }
@@ -109,7 +109,7 @@
 .pg-financials td.xo { background: var(--flag-bg); color: var(--flag-text); font-weight: 700; }
 .pg-financials td.xb { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
 .pg-financials tr.vhi { background: #EFE8D6; }
-.pg-financials .drawer-backdrop { position: fixed; inset: 0; background: rgba(43, 42, 39, .38); z-index: 90; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.pg-financials .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 29, 49, .38); z-index: 90; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
 .pg-financials .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 .pg-financials .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 95vw); background: var(--paper); border-left: 2px solid var(--ink); z-index: 100; transform: translateX(102%); transition: transform .22s ease; display: flex; flex-direction: column; box-shadow: -8px 0 28px rgba(43,42,39,.16); }
 .pg-financials .drawer.open { transform: translateX(0); }
@@ -125,7 +125,7 @@
 .pg-financials .note-card { border-left: 3px solid var(--flag); background: var(--paper-2); padding: 8px 12px; margin-bottom: 8px; font-size: 12.5px; }
 .pg-financials .note-card.fav { border-left-color: var(--ok); }
 .pg-financials dialog { border: 1px solid var(--ink); border-radius: 2px; max-width: 620px; width: calc(100% - 32px); padding: 20px; background: var(--paper); color: var(--ink); }
-.pg-financials dialog::backdrop { background: rgba(43, 42, 39, .45); }
+.pg-financials dialog::backdrop { background: rgba(15, 29, 49, .45); }
 .pg-financials dialog h2 { font: 600 19px var(--serif); margin: 0 0 10px; }
 .pg-financials dialog p { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
 @media (max-width: 860px) {

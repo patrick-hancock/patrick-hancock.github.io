@@ -1,25 +1,25 @@
 /* Repairs & Service: ported from docs/ui-variants/repairs-service-mockup.html. Every rule is scoped under .pg-service (the wrapper page_from_template adds) so it cannot restyle the shared shell or nav. */
-.pg-service { --paper: #FAF7F0;
-  --paper-2: #F3EEE2;
-  --ink: #2B2A27;
-  --ink-2: #5E5A51;
-  --rule: #DDD6C5;
-  --track: #E7E1D3;
-  --ok: #0F6E56;
-  --ok-bg: #E2F0EB;
-  --flag: #B5532F;
-  --flag-text: #A34A29;
-  --flag-bg: #F8E8E1;
-  --note: #8A6D1F;
-  --note-bg: #F6EED9;
-  --cat-1: #3E5C6E;
+.pg-service { --paper: #E3E6E8;
+  --paper-2: #EFF1F2;
+  --ink: #0F1D31;
+  --ink-2: #46505C;
+  --rule: #C5CACE;
+  --track: #D2D7DC;
+  --ok: #145C4A;
+  --ok-bg: #DCEBE5;
+  --flag: #A84323;
+  --flag-text: #963A1D;
+  --flag-bg: #F5E2DC;
+  --note: #7E5E22;
+  --note-bg: #EFE7D6;
+  --cat-1: #26354C;
   --cat-2: #4F8A7B;
-  --cat-3: #C28B37;
+  --cat-3: #7E5E22;
   --cat-4: #8E6E53;
   --cat-5: #7A5C75;
   --cat-6: #B0A48E;
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, Cambria, serif;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .pg-service :focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
 .pg-service [data-v], .pg-service .num { font-variant-numeric: tabular-nums; }
 .pg-service .head-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -87,7 +87,7 @@
 .pg-service .legend-row { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; padding: 0; margin: 8px 0 6px; font-size: 12px; color: var(--ink-2); }
 .pg-service .legend-row li { display: inline-flex; align-items: center; gap: 6px; }
 .pg-service .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; flex: none; }
-.pg-service .drawer-backdrop { position: fixed; inset: 0; background: rgba(43, 42, 39, .38); z-index: 90; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.pg-service .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 29, 49, .38); z-index: 90; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
 .pg-service .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 .pg-service .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 94vw); background: var(--paper); border-left: 2px solid var(--ink); z-index: 100; transform: translateX(102%); transition: transform .22s ease; display: flex; flex-direction: column; box-shadow: -8px 0 28px rgba(43,42,39,.16); }
 .pg-service .drawer.open { transform: translateX(0); }
@@ -99,7 +99,7 @@
 .pg-service .drawer-close { font: 600 13px var(--font); color: var(--ink); background: var(--paper); border: 1px solid var(--ink-2); border-radius: 2px; padding: 4px 10px; cursor: pointer; }
 .pg-service .drawer-close:hover { background: var(--ink); color: var(--paper); }
 .pg-service dialog { border: 1px solid var(--ink); border-radius: 2px; max-width: 640px; width: calc(100% - 32px); padding: 20px; background: var(--paper); color: var(--ink); max-height: 86vh; overflow-y: auto; }
-.pg-service dialog::backdrop { background: rgba(43, 42, 39, .45); }
+.pg-service dialog::backdrop { background: rgba(15, 29, 49, .45); }
 .pg-service dialog h2 { font: 600 19px var(--serif); margin: 0 0 10px; }
 .pg-service dialog h3 { font: 600 15px var(--serif); margin: 14px 0 6px; border-top: 1px solid var(--rule); padding-top: 10px; }
 .pg-service dialog p { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
