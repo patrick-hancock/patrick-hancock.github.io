@@ -923,4 +923,11 @@ function renderTab() {
   else if (S.tab === "ven") renderTab4();
 }
 function renderAll() { renderStrip(); renderTab(); }
+const initProp = (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined")
+  ? new URLSearchParams(window.location.search).get("prop")
+  : null;
+if (initProp && ALL_IDS.includes(initProp)) {
+  S.cid = initProp;
+  propSel.value = initProp;
+}
 renderAll();

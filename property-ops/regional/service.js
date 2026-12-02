@@ -466,4 +466,11 @@ function renderAll() {
   if (curTab === "open") { renderOpen(); renderSankey(); }
   else { renderPerf(); }
 }
+const initProp = (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined")
+  ? new URLSearchParams(window.location.search).get("prop")
+  : null;
+if (initProp && RS_PROPS.some(p => p.id === initProp)) {
+  curProp = initProp;
+  propSel.value = initProp;
+}
 renderAll();

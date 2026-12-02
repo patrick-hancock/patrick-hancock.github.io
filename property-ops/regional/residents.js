@@ -101,6 +101,10 @@ function selectRE(id) {
 
 const rePick = document.getElementById("rePick");
 rePick.innerHTML = RE_ROWS.slice().sort((a,b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}">${r.name} (${r.cur.toFixed(2)})</option>`).join("");
+const initProp = (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined")
+  ? new URLSearchParams(window.location.search).get("prop")
+  : null;
+if (initProp && RE_ROWS.some(r => r.id === initProp)) selRE = initProp;
 rePick.value = selRE;
 rePick.addEventListener("change", () => selectRE(rePick.value));
 

@@ -80,7 +80,7 @@ LS_FUNNEL.forEach((f, i) => {
 document.getElementById("lsFunnel").innerHTML = fhtml;
 
 // Scorecard
-let curFilter = "all", sortKey = "ll", sortAsc = true;
+let curFilter = "all", sortKey = "ll", sortAsc = true, activeCid = null;
 function heatCls(val, m) {
   const rel = (val - m) / m * 100;
   if (rel <= -10) return "lo3";
@@ -112,7 +112,7 @@ function renderTable() {
   document.getElementById("lsBody").innerHTML = rows.map(r => {
     const wk = weakestKey(r);
     const slow = r.resp > PORT_RESP;
-    return `<tr>
+    return `<tr class="${r.id === activeCid ? "active" : ""}" data-cid="${r.id}">
       <td>
         <div class="comm-cell">
           <div><span class="comm-name">${esc(r.name)}</span><span class="sub">${esc(r.market)}</span></div>
@@ -156,6 +156,8 @@ const backdrop = document.getElementById("lsBackdrop");
 function openDrawer(cid) {
   const r = LS_ROWS.find(x => x.id === cid);
   if (!r) return;
+  activeCid = cid;
+  renderTable();
   const wkMap = {lt: "Lead to tour", ta: "Tour to application", al: "Application to lease"};
   const wk = wkMap[weakestKey(r)] || "None below median";
   document.getElementById("lsDrTitle").textContent = r.name;
@@ -192,9 +194,15 @@ function closeDrawer() {
   drawer.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
   backdrop.classList.remove("open");
+  activeCid = null;
+  renderTable();
 }
 document.getElementById("lsDrClose").addEventListener("click", closeDrawer);
 backdrop.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 renderTable();
+const initProp = (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined")
+  ? new URLSearchParams(window.location.search).get("prop")
+  : null;
+if (initProp && LS_ROWS.some(r => r.id === initProp)) openDrawer(initProp);

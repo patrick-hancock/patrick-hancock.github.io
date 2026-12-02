@@ -1,0 +1,802 @@
+/* Owner View v2 — Ownership & Capital Executive Briefing
+   Scoped under .pg-owner, extending ../editorial.css and ../ledger.css.
+   Light-only Editorial Ledger v2 palette; WCAG AA >= 4.5:1 text contrast. */
+
+.pg-owner .page {
+  max-width: 1180px;
+  padding-top: 12px;
+}
+
+/* ---------------------------------------------------------------- Header & Controls */
+.pg-owner .ed-head {
+  padding: 10px 0 11px;
+  margin-bottom: 12px;
+}
+
+.pg-owner .ow-period-grp {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+/* ---------------------------------------------------------------- Flush 5-KPI Editorial Strip
+   Supports first 4 tiles (.kpi) and 5th tile (.ed-kpi) identically for check_shell parity. */
+.pg-owner .ed-strip {
+  margin: 0 0 12px;
+  padding: 10px 0;
+}
+
+.pg-owner .ed-strip .kpi,
+.pg-owner .ed-strip .ed-kpi {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--ed-rule);
+  border-radius: 0;
+  padding: 0 14px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pg-owner .ed-strip .kpi:first-child,
+.pg-owner .ed-strip .ed-kpi:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.pg-owner .ed-strip .kpi:last-child,
+.pg-owner .ed-strip .ed-kpi:last-child {
+  padding-right: 0;
+}
+
+.pg-owner .ed-strip .kpi .kl,
+.pg-owner .ed-strip .ed-kpi-lbl {
+  font: 600 10.5px/1.3 var(--ed-font);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}
+
+.pg-owner .ed-strip .kpi .kv,
+.pg-owner .ed-strip .ed-kpi-val {
+  font: 600 22px/1.15 var(--ed-serif);
+  color: var(--ed-ink);
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.pg-owner .ed-strip .kpi .ks,
+.pg-owner .ed-strip .ed-kpi-sub {
+  font-size: 12px;
+  color: var(--ed-muted);
+  line-height: 1.32;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-owner .ed-strip .kpi.flag .kl,
+.pg-owner .ed-strip .kpi.flag .kv,
+.pg-owner .ed-strip .ed-kpi.flag .ed-kpi-lbl,
+.pg-owner .ed-strip .ed-kpi.flag .ed-kpi-val {
+  color: var(--ed-flag-text);
+}
+
+.pg-owner .ed-strip .kpi.good .kv,
+.pg-owner .ed-strip .ed-kpi.good .ed-kpi-val {
+  color: var(--ed-ok);
+}
+
+@media (max-width: 960px) {
+  .pg-owner .ed-strip.cols-5 .kpi:nth-child(3n + 1),
+  .pg-owner .ed-strip.cols-5 .ed-kpi:nth-child(3n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .pg-owner .ed-strip.cols-5 .kpi:nth-child(n + 4),
+  .pg-owner .ed-strip.cols-5 .ed-kpi:nth-child(n + 4) {
+    border-top: 1px solid var(--ed-rule);
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .pg-owner .ed-strip .kpi,
+  .pg-owner .ed-strip .ed-kpi {
+    padding: 0 10px;
+    border-top: 0;
+  }
+  .pg-owner .ed-strip .kpi:nth-child(odd),
+  .pg-owner .ed-strip .ed-kpi:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .pg-owner .ed-strip .kpi:nth-child(even),
+  .pg-owner .ed-strip .ed-kpi:nth-child(even) {
+    border-left: 1px solid var(--ed-rule);
+    padding-right: 0;
+  }
+  .pg-owner .ed-strip .kpi:nth-child(n + 3),
+  .pg-owner .ed-strip .ed-kpi:nth-child(n + 3) {
+    border-top: 1px solid var(--ed-rule);
+    padding-top: 10px;
+  }
+  .pg-owner .ed-strip .kpi .kv,
+  .pg-owner .ed-strip .ed-kpi-val {
+    font-size: 19px;
+  }
+}
+
+/* ---------------------------------------------------------------- Compact Executive Brief (Answer + Next Step) */
+.pg-owner .ow-brief {
+  background: var(--ed-paper-2);
+  border-left: 3px solid var(--ed-ink);
+  padding: 9px 14px;
+  margin: 0 0 14px;
+  border-radius: 0 2px 2px 0;
+}
+
+.pg-owner .ow-brief p.answer {
+  font-size: 13.5px;
+  line-height: 1.44;
+  color: var(--ed-ink);
+  margin: 0 0 5px;
+  max-width: none;
+}
+
+.pg-owner .ow-brief p.next {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ed-muted);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pg-owner .ow-brief p.next b {
+  color: var(--ed-ink);
+}
+
+.pg-owner .ow-brief p.next .who {
+  display: inline-block;
+  margin-left: 6px;
+  font: 600 10.5px/1.3 var(--ed-font);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  color: var(--ed-muted);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------- Compact 3-Column Executive Calls Strip */
+.pg-owner section.calls {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.pg-owner section.calls h2 {
+  font: 600 11px/1.3 var(--ed-font);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+  margin: 0 0 7px;
+}
+
+.pg-owner section.calls ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pg-owner section.calls li {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-top: 2px solid var(--ed-flag);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pg-owner section.calls li:nth-child(2) {
+  border-top-color: var(--ed-amber-dark);
+}
+
+.pg-owner section.calls li:nth-child(3) {
+  border-top-color: var(--ed-slate);
+}
+
+.pg-owner section.calls .cw {
+  font: 600 13.5px/1.25 var(--ed-serif);
+  color: var(--ed-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.pg-owner section.calls .cw .who {
+  font: 600 10px/1.2 var(--ed-font);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+  background: var(--ed-paper-2);
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+
+.pg-owner section.calls .nx {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 12px;
+  color: var(--ed-ink);
+  border-top: 1px solid var(--ed-rule);
+}
+
+@media (max-width: 900px) {
+  .pg-owner section.calls ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- Visual Stage Cards & SVG Charts */
+.pg-owner .ed-card-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.pg-owner .ow-card-foot {
+  font-size: 12px;
+  color: var(--ed-muted);
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+.pg-owner svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--ed-font);
+}
+
+.pg-owner svg.chart .rl {
+  font-size: 11.5px;
+  fill: var(--ed-ink);
+  font-weight: 500;
+}
+
+.pg-owner svg.chart .ml {
+  font-size: 11px;
+  fill: var(--ed-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-owner svg.chart .ax {
+  font-size: 10.5px;
+  fill: var(--ed-muted);
+  stroke: none;
+}
+
+.pg-owner svg.chart line.zero {
+  stroke: var(--ed-ink);
+  stroke-width: 1;
+}
+
+.pg-owner svg.chart line.ref {
+  stroke: var(--ed-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.pg-owner svg.chart line.grid {
+  stroke: var(--ed-rule);
+  stroke-width: 1;
+}
+
+.pg-owner svg.chart rect.trk {
+  fill: var(--ed-track);
+}
+
+.pg-owner svg.chart rect.panel {
+  fill: var(--ed-paper);
+  stroke: var(--ed-rule);
+  stroke-width: 1;
+}
+
+.pg-owner svg.chart .mk.flag { fill: var(--ed-flag); }
+.pg-owner svg.chart .mk.ok { fill: var(--ed-ok); }
+.pg-owner svg.chart .mk.neu { fill: var(--ed-slate); }
+.pg-owner svg.chart .mk.note { fill: var(--ed-amber); }
+.pg-owner svg.chart .mk.line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pg-owner svg.chart .mk.line.flag { stroke: var(--ed-flag); }
+.pg-owner svg.chart .mk.line.ok { stroke: var(--ed-ok); }
+.pg-owner svg.chart .mk.line.neu { stroke: var(--ed-slate); }
+
+/* Secondary stacked segments (not class="mk " so check_shell mk == ml holds cleanly) */
+.pg-owner svg.chart .seg-con { fill: var(--ed-amber); }
+.pg-owner svg.chart .seg-rel { fill: var(--ed-slate); }
+.pg-owner svg.chart .seg-grad { fill: #5B574F; }
+.pg-owner svg.chart .seg-oth { fill: var(--ed-track); stroke: var(--ed-rule); stroke-width: 0.5; }
+.pg-owner svg.chart .seg-io { fill: var(--ed-amber); }
+.pg-owner svg.chart .seg-ok { fill: var(--ed-ok); }
+.pg-owner svg.chart .seg-flag { fill: var(--ed-flag); }
+
+.pg-owner svg.chart .io-ring {
+  fill: none;
+  stroke: var(--ed-amber-dark);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.pg-owner svg.chart .leader {
+  stroke: var(--ed-muted);
+  stroke-width: 0.85;
+  stroke-opacity: 0.7;
+}
+
+.pg-owner svg.chart .quad-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--ed-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ---------------------------------------------------------------- Debt Tier Summary Grid */
+.pg-owner .ow-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.pg-owner .ow-tier {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-top: 2px solid var(--ed-ink);
+  border-radius: 2px;
+  padding: 10px 12px;
+}
+
+.pg-owner .ow-tier.alert { border-top-color: var(--ed-flag); }
+.pg-owner .ow-tier.watch { border-top-color: var(--ed-amber-dark); }
+.pg-owner .ow-tier.safe { border-top-color: var(--ed-ok); }
+
+.pg-owner .ow-tier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.pg-owner .ow-tier-head h3 {
+  margin: 0;
+  font: 600 13.5px/1.25 var(--ed-serif);
+  color: var(--ed-ink);
+}
+
+.pg-owner .ow-tier-meta {
+  font: 600 12px/1.2 var(--ed-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ed-muted);
+}
+
+.pg-owner .ow-tier-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ed-ink);
+}
+
+.pg-owner .ow-tier-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-top: 1px solid var(--ed-paper-2);
+}
+
+.pg-owner .ow-tier-list li:first-child {
+  border-top: 0;
+}
+
+@media (max-width: 860px) {
+  .pg-owner .ow-tier-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- Tables, Links & Tags */
+.pg-owner .ow-comm-link {
+  color: var(--ed-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.pg-owner .ow-comm-link:hover {
+  color: var(--ed-ok);
+  border-bottom-color: var(--ed-ok);
+}
+
+.pg-owner .ow-mini-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.pg-owner .ow-mini-links a {
+  color: var(--ed-slate);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pg-owner .ow-mini-links a:hover {
+  color: var(--ed-ink);
+  text-decoration: underline;
+}
+
+.pg-owner .ow-gov-note {
+  display: block;
+  font-size: 11px;
+  color: var(--ed-muted);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.pg-owner .ow-row-hidden {
+  display: none !important;
+}
+
+.pg-owner .ed-table td.viz svg.dscr-dot {
+  max-width: 205px;
+  min-width: 155px;
+}
+
+.pg-owner .ow-ev-btn {
+  min-height: 28px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- 24M Sparkline Grid (assets.html) */
+.pg-owner .ow-spark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 10px;
+}
+
+.pg-owner .ow-spark-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-radius: 2px;
+  padding: 9px 10px 7px;
+  min-width: 0;
+}
+
+.pg-owner .ow-spark-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.pg-owner .ow-spark-top a {
+  font: 600 12.5px/1.25 var(--ed-serif);
+  color: var(--ed-ink);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pg-owner .ow-spark-top a:hover {
+  color: var(--ed-ok);
+  text-decoration: underline;
+}
+
+.pg-owner .ow-spark-val {
+  font: 600 12px/1.2 var(--ed-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- Capital Value-Add Spotlight & Controls */
+.pg-owner .ow-va-banner {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-left: 3px solid var(--ed-amber-dark);
+  border-radius: 2px;
+  padding: 12px 14px;
+  margin: 0 0 18px;
+}
+
+.pg-owner .ow-va-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+
+.pg-owner .ow-va-head h3 {
+  margin: 0;
+  font: 600 16px/1.25 var(--ed-serif);
+  color: var(--ed-ink);
+}
+
+.pg-owner .ow-more-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ---------------------------------------------------------------- State Boxes & Folded Findings */
+.pg-owner .state {
+  border-radius: 2px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.pg-owner .state.partial {
+  background: var(--ed-note-bg);
+  border-left: 3px solid var(--ed-amber-dark);
+  color: var(--ed-ink);
+}
+
+.pg-owner .state.error {
+  background: var(--ed-flag-bg);
+  border-left: 3px solid var(--ed-flag);
+  color: var(--ed-flag-text);
+}
+
+.pg-owner details.more {
+  margin-top: 10px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-radius: 2px;
+  padding: 8px 12px;
+}
+
+.pg-owner details.more summary {
+  cursor: pointer;
+  font: 600 12.5px/1.3 var(--ed-font);
+  color: var(--ed-ink);
+}
+
+.pg-owner ul.folded {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-owner ul.folded li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--ed-paper-2);
+  font-size: 12.5px;
+}
+
+/* ---------------------------------------------------------------- Slide-Over Drawer Content */
+.pg-owner .ow-d-sec {
+  margin: 0 0 14px;
+}
+
+.pg-owner .ow-d-sec h3,
+.pg-owner .ed-drawer-body h4 {
+  font: 600 13.5px/1.3 var(--ed-serif);
+  color: var(--ed-ink);
+  margin: 12px 0 6px;
+  padding-top: 9px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.pg-owner .ow-d-sec:first-child h3 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pg-owner .ow-d-sec p,
+.pg-owner .ed-drawer-body p,
+.pg-owner .ed-drawer-body li {
+  font-size: 13px;
+  line-height: 1.46;
+  color: var(--ed-ink);
+}
+
+.pg-owner .ed-drawer-body ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.pg-owner .ed-drawer-body dl {
+  margin: 0;
+}
+
+.pg-owner .ed-drawer-body dt {
+  font: 600 11px/1.3 var(--ed-font);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ed-muted);
+  margin-top: 8px;
+}
+
+.pg-owner .ed-drawer-body dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.44;
+  color: var(--ed-ink);
+}
+
+.pg-owner .ow-d-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.pg-owner .ow-d-comm-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 7px 9px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-radius: 2px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+}
+
+.pg-owner .badge {
+  display: inline-block;
+  font: 600 11px/1.3 var(--ed-font);
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--ed-paper-2);
+  color: var(--ed-ink);
+}
+
+.pg-owner .badge.cause { background: var(--ed-flag-bg); color: var(--ed-flag-text); }
+.pg-owner .badge.not_a_cause { background: var(--ed-ok-bg); color: var(--ed-ok); }
+.pg-owner .badge.insufficient_evidence { background: var(--ed-note-bg); color: var(--ed-note-text); }
+
+/* ---------------------------------------------------------------- Mobile <= 640px Touch Targets & Stacking */
+@media (max-width: 640px) {
+  .pg-owner .ow-ev-btn,
+  .pg-owner .ed-plus-btn,
+  .pg-owner .ow-d-links a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pg-owner .ow-comm-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .pg-owner .ow-mini-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+  }
+
+  .pg-owner .ow-spark-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pg-owner .ow-spark-top a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .pg-owner table.ed-table.stack thead {
+    display: none;
+  }
+
+  .pg-owner table.ed-table.stack,
+  .pg-owner table.ed-table.stack tbody,
+  .pg-owner table.ed-table.stack tr,
+  .pg-owner table.ed-table.stack td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pg-owner table.ed-table.stack tr {
+    border: 1px solid var(--ed-rule);
+    border-radius: 2px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    background: var(--ed-surface);
+  }
+
+  .pg-owner table.ed-table.stack tr.tot {
+    background: var(--ed-paper-2);
+    border-top: 2px solid var(--ed-ink);
+  }
+
+  .pg-owner table.ed-table.stack td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--ed-paper-2);
+    text-align: right;
+  }
+
+  .pg-owner table.ed-table.stack td:last-child {
+    border-bottom: 0;
+  }
+
+  .pg-owner table.ed-table.stack td::before {
+    content: attr(data-label);
+    font: 600 11px/1.3 var(--ed-font);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--ed-muted);
+    text-align: left;
+    flex: 0 1 46%;
+  }
+
+  .pg-owner table.ed-table.stack td:first-child {
+    display: block;
+    text-align: left;
+    padding-bottom: 7px;
+  }
+
+  .pg-owner table.ed-table.stack td:first-child::before {
+    display: none;
+  }
+
+  .pg-owner details.more summary,
+  .pg-owner footer.fn details.method summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}

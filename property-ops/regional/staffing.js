@@ -42,7 +42,7 @@ function renderTable() {
     const woW = Math.min(100, r.wo / META.scaleWo * 100).toFixed(1);
     const upfMed = (META.medUpf / META.scaleUpf * 100).toFixed(1);
     const woMed = (medWo / META.scaleWo * 100).toFixed(1);
-    return `<tr>
+    return `<tr class="${r.id === drCid ? "active" : ""}" data-cid="${r.id}">
       <td>
         <div class="comm-cell">
           <div><span class="comm-name">${esc(r.name)}</span><span class="sub">${esc(r.market)} · ${r.units} units</span></div>
@@ -104,6 +104,7 @@ document.getElementById("openAllVac").addEventListener("click", () => openVacDra
 function openVacDrawer(mode, cid) {
   drMode = mode;
   if (cid) drCid = cid;
+  renderTable();
   renderDrawer();
   drawer.classList.add("open");
   drawer.setAttribute("aria-hidden", "false");
@@ -150,9 +151,15 @@ function closeDrawer() {
   drawer.classList.remove("open");
   drawer.setAttribute("aria-hidden", "true");
   backdrop.classList.remove("open");
+  drCid = null;
+  renderTable();
 }
 document.getElementById("stDrClose").addEventListener("click", closeDrawer);
 backdrop.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 renderTable();
+const initProp = (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined")
+  ? new URLSearchParams(window.location.search).get("prop")
+  : null;
+if (initProp && ST_ROWS.some(r => r.id === initProp)) openVacDrawer("prop", initProp);

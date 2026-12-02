@@ -49,9 +49,14 @@ table.ledger td.num, table.ledger th.num { text-align: right; font-variant-numer
 
 /* ---------------------------------------------------------------- Shell, layout A "Briefing" (D-053, U1.T02): views/shell.py, charts.py, findings.py.
    One column: title and question, answer, 3 to 4 KPI tiles, next step, three calls, main table, findings, footnote. Ledger palette kept (D-043). */
-.synbar { font-size: 12px; color: var(--ink-2); background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 4px 16px; }
+.synbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; font-size: 12px; color: var(--ink-2); background: var(--paper-2); border-bottom: 1px solid var(--rule); padding: 5px 16px; }
+.synbar-back { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.synbar-back:hover { text-decoration: underline; }
+.synbar-back:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
 header.shell { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-header.shell .brand { font-weight: 700; }
+header.shell .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+header.shell .brand:hover { text-decoration: underline; }
+header.shell .brand:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
 header.shell nav.views { padding: 0; border: 0; background: none; gap: 4px 16px; }
 header.shell nav.views a, nav.pages a { color: var(--ink-2); text-decoration: none; padding: 4px 0; }
 header.shell nav.views a[aria-current="page"], nav.pages a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--ok); }
@@ -95,6 +100,9 @@ ul.folded { padding-left: 20px; }
 ul.folded li { margin: 4px 0; }
 ul.folded .nm { display: inline; }
 .fn { margin-top: 32px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 8px; }
+.fn details.method summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 4px 0; }
+.fn details.method summary:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+.fn details.method p { margin: 6px 0 0; }
 .fn .synthetic { border: 0; margin: 4px 0 0; padding: 0; }
 /* drawer: opened by a link to its id (CSS :target, no script), closed by its Close link back to the row */
 aside.drawer { display: none; position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); background: #fff; border-left: 1px solid var(--ink);
@@ -118,14 +126,24 @@ svg.chart .mk.line, svg.chart line.mk { fill: none; stroke-width: 2; }
 svg.chart .mk.tick { stroke: var(--ink); stroke-width: 2; }
 svg.chart .mk.soft { fill-opacity: .08; stroke-width: 1; stroke-opacity: .5; }
 svg.chart .mk.s1 { fill-opacity: .25; } svg.chart .mk.s2 { fill-opacity: .55; } svg.chart .mk.s3 { fill-opacity: .9; }
-svg.chart .mk.neu.p0 { fill: var(--ink-2); } svg.chart .mk.neu.p1 { fill: #8C877B; } svg.chart .mk.neu.p2 { fill: #B4AE9F; } svg.chart .mk.neu.p3 { fill: var(--track); }
+svg.chart .mk.neu.p0 { fill: var(--ink-2); } svg.chart .mk.neu.p1 { fill: #3E5C6E; } svg.chart .mk.neu.p2 { fill: var(--track); } svg.chart .mk.neu.p3 { fill: var(--track); }
+svg.chart .mk.flag.alt { fill: #C28B37; }
 svg.chart .ml { fill: var(--ink); font-variant-numeric: tabular-nums; }
-svg.chart .ml.in { fill: #fff; } svg.chart .ml.small { font-size: 11px; }
+svg.chart .ml.in { fill: #fff; } svg.chart .ml.in-dark { fill: var(--ink); } svg.chart .ml.small { font-size: 11px; }
 svg.chart .ax { fill: var(--ink-2); font-size: 11px; } svg.chart .rl { fill: var(--ink); }
 svg.chart .zero { stroke: var(--ink-2); } svg.chart .trk { fill: var(--track); } svg.chart .panel { fill: #fff; stroke: var(--rule); }
-svg.chart .ref { stroke: var(--ink-2); stroke-dasharray: 3 3; }
+svg.chart line.ref { stroke: var(--ink-2); stroke-dasharray: 3 3; }
 /* phone: KPI tiles two across; tables marked .stack become one card per row, each cell labelled from its column head */
 @media (max-width: 640px) {
+  .synbar-back, header.shell .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  header.shell nav.views { gap: 2px 10px; }
+  nav.pages { gap: 2px 10px; }
+  header.shell nav.views a, nav.pages a, nav.pages.regional a, nav.crumb a {
+    min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 8px 4px;
+  }
+  aside.drawer .close, .page .drawer-close, .drawer-close {
+    min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px;
+  }
   .kpis, .kpis[data-kpis="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .answer { font-size: 18px; }
   .lead h1 { font-size: 24px; }
@@ -182,4 +200,4 @@ a.cell:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; z-ind
 .cell.s-expiring_60, .cell.s-E { background: #F6E7B4; border-color: var(--note); }
 .cell.s-vacant_ready, .cell.s-R { background: #fff; border-color: var(--flag); border-style: dashed; }
 .cell.s-vacant_in_turn, .cell.s-T { background: #9A4524; border-color: #9A4524; color: #fff; }
-@media (max-width: 640px) { .ugrid .blocks { flex-wrap: nowrap; } .bblock { flex: none; } }
+@media (max-width: 640px) { .ugrid .blocks { flex-wrap: nowrap; } .bblock { flex: none; } .ugrid .cell { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } .ugrid .cells { gap: 5px; } }

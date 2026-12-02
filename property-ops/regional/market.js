@@ -160,6 +160,10 @@ function selectMP(id) {
 
 const mpPick = document.getElementById("mpPick");
 mpPick.innerHTML = MP_ROWS.slice().sort((a,b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}">${r.name} (${r.market})</option>`).join("");
+const initProp = (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined")
+  ? new URLSearchParams(window.location.search).get("prop")
+  : null;
+if (initProp && MP_ROWS.some(r => r.id === initProp)) selId = initProp;
 mpPick.value = selId;
 mpPick.addEventListener("change", () => selectMP(mpPick.value));
 

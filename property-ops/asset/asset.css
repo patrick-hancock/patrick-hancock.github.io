@@ -1,5 +1,711 @@
-/* Asset manager view: small additions to ../ledger.css (D-043). Ledger tokens only, no new colours. */
-.alert { border: 1px solid var(--flag); border-left: 4px solid var(--flag); background: #fff; border-radius: var(--radius); padding: 8px 12px; margin: 0 0 12px; color: var(--flag); }
-.note { font-size: 13px; color: var(--ink-2); margin: 6px 0; max-width: 80ch; }
-.chartbox { overflow-x: auto; }
-table.stack td svg.chart { max-width: 100%; }
+/* Asset Manager View v2 — Editorial Ledger Portfolio BI
+   Scoped under .pg-asset, extending ../editorial.css and ../ledger.css.
+   Light-only Editorial Ledger palette; WCAG AA >= 4.5:1 text contrast. */
+
+.pg-asset .page {
+  max-width: 1180px;
+  padding-top: 14px;
+}
+
+/* ---------------------------------------------------------------- Header & Subnav Polish */
+.pg-asset nav.pages {
+  border-bottom: 1px solid var(--ed-rule);
+  margin-bottom: 6px;
+}
+
+.pg-asset .ed-head {
+  padding: 10px 0 11px;
+  margin-bottom: 12px;
+}
+
+.pg-asset .ed-toolbar {
+  margin-bottom: 12px;
+  gap: 8px 16px;
+}
+
+/* ---------------------------------------------------------------- Flush Editorial KPI Strip (supports .kpi & .ed-kpi identically) */
+.pg-asset .ed-strip {
+  margin: 0 0 14px;
+  padding: 10px 0;
+}
+
+.pg-asset .ed-strip .kpi,
+.pg-asset .ed-strip .ed-kpi {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--ed-rule);
+  border-radius: 0;
+  padding: 0 14px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: none;
+}
+
+.pg-asset .ed-strip .kpi:first-child,
+.pg-asset .ed-strip .ed-kpi:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.pg-asset .ed-strip .kpi:last-child,
+.pg-asset .ed-strip .ed-kpi:last-child {
+  padding-right: 0;
+}
+
+.pg-asset .ed-strip .kl,
+.pg-asset .ed-strip .ed-kpi-lbl {
+  font: 600 10.5px/1.3 var(--ed-font);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}
+
+.pg-asset .ed-strip .kv,
+.pg-asset .ed-strip .ed-kpi-val {
+  font: 600 22px/1.15 var(--ed-serif);
+  color: var(--ed-ink);
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.pg-asset .ed-strip .ks,
+.pg-asset .ed-strip .ed-kpi-sub {
+  font-size: 12px;
+  color: var(--ed-muted);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-asset .ed-strip .kpi.flag .kv,
+.pg-asset .ed-strip .ed-kpi.flag .ed-kpi-val,
+.pg-asset .ed-strip .kpi.flag .kl,
+.pg-asset .ed-strip .ed-kpi.flag .ed-kpi-lbl {
+  color: var(--ed-flag-text);
+}
+
+.pg-asset .ed-strip .kpi.good .kv,
+.pg-asset .ed-strip .ed-kpi.good .ed-kpi-val {
+  color: var(--ed-ok);
+}
+
+@media (max-width: 960px) {
+  .pg-asset .ed-strip.cols-5 .kpi:nth-child(3n + 1),
+  .pg-asset .ed-strip.cols-5 .ed-kpi:nth-child(3n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .pg-asset .ed-strip.cols-5 .kpi:nth-child(n + 4),
+  .pg-asset .ed-strip.cols-5 .ed-kpi:nth-child(n + 4) {
+    border-top: 1px solid var(--ed-rule);
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .pg-asset .ed-strip .kpi,
+  .pg-asset .ed-strip .ed-kpi {
+    padding: 0 10px;
+    border-top: 0;
+  }
+  .pg-asset .ed-strip .kpi:nth-child(odd),
+  .pg-asset .ed-strip .ed-kpi:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .pg-asset .ed-strip .kpi:nth-child(even),
+  .pg-asset .ed-strip .ed-kpi:nth-child(even) {
+    border-left: 1px solid var(--ed-rule);
+    padding-right: 0;
+  }
+  .pg-asset .ed-strip .kpi:nth-child(n + 3),
+  .pg-asset .ed-strip .ed-kpi:nth-child(n + 3) {
+    border-top: 1px solid var(--ed-rule);
+    padding-top: 10px;
+  }
+  .pg-asset .ed-strip .kv,
+  .pg-asset .ed-strip .ed-kpi-val {
+    font-size: 19px;
+  }
+}
+
+/* ---------------------------------------------------------------- Compact Action Banner & Alert */
+.pg-asset .am-brief {
+  padding: 9px 14px;
+  margin-bottom: 14px;
+}
+
+.pg-asset .am-brief p.answer {
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.42;
+  border: 0;
+  background: transparent;
+  color: var(--ed-ink);
+}
+
+.pg-asset .am-brief p.next {
+  margin: 0;
+  padding: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  border: 0;
+  background: transparent;
+  color: var(--ed-muted);
+}
+
+.pg-asset .am-brief p.next b {
+  color: var(--ed-ink);
+}
+
+.pg-asset p.alert {
+  border: 1px solid var(--ed-flag);
+  border-left: 4px solid var(--ed-flag);
+  background: var(--ed-flag-bg);
+  border-radius: 2px;
+  padding: 9px 13px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ed-flag-text);
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- Compact 3-Column Priority Calls (index.html) */
+.pg-asset section.calls {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ed-ink);
+  border-radius: 0;
+  padding: 8px 0 0;
+  margin: 0 0 18px;
+}
+
+.pg-asset section.calls h2 {
+  font: 600 17px/1.25 var(--ed-serif);
+  color: var(--ed-ink);
+  margin: 0 0 10px;
+}
+
+.pg-asset section.calls ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pg-asset section.calls li {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-left: 3px solid var(--ed-flag);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pg-asset section.calls li.is-good {
+  border-left-color: var(--ed-ok);
+}
+
+.pg-asset section.calls .cw {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font: 600 14px/1.25 var(--ed-serif);
+  color: var(--ed-ink);
+}
+
+.pg-asset section.calls .cw .who {
+  font: 600 10.5px/1.2 var(--ed-font);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ed-muted);
+  background: var(--ed-paper-2);
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.pg-asset section.calls .nx {
+  color: var(--ed-muted);
+  font-size: 12px;
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.pg-asset section.calls .nx b {
+  color: var(--ed-ink);
+}
+
+.pg-asset .am-call-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .pg-asset section.calls ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+/* ---------------------------------------------------------------- Charts & Visual Stage */
+.pg-asset .ed-viz-grid {
+  margin-bottom: 18px;
+}
+
+.pg-asset .am-chart-card {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-radius: 2px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.pg-asset .chartbox {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.pg-asset svg.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 100%;
+}
+
+.pg-asset svg.chart text.rl {
+  font: 500 11px/1 var(--ed-font);
+  fill: var(--ed-ink);
+}
+
+.pg-asset svg.chart text.ml {
+  font: 600 10.5px/1 var(--ed-font);
+  fill: var(--ed-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-asset svg.chart text.ax {
+  font: 500 10px/1 var(--ed-font);
+  fill: var(--ed-muted);
+}
+
+.pg-asset svg.chart text.ax.q {
+  font: 600 10px/1 var(--ed-font);
+  fill: var(--ed-muted);
+}
+
+.pg-asset svg.chart .mk.ok { fill: var(--ed-ok); stroke: var(--ed-ok); }
+.pg-asset svg.chart .mk.flag { fill: var(--ed-flag); stroke: var(--ed-flag); }
+.pg-asset svg.chart .mk.neu { fill: var(--ed-slate); stroke: var(--ed-slate); }
+.pg-asset svg.chart .mk.amber { fill: var(--ed-amber); stroke: var(--ed-amber-dark); }
+.pg-asset svg.chart .mk.hollow { fill: var(--ed-surface); stroke-width: 2; }
+.pg-asset svg.chart .mk.line { fill: none; stroke-width: 2.2; }
+.pg-asset svg.chart .mk.budget-line { fill: none; stroke: var(--ed-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.pg-asset svg.chart line.zero { stroke: var(--ed-ink); stroke-width: 1; stroke-opacity: .65; }
+.pg-asset svg.chart line.ref { stroke: var(--ed-flag); stroke-width: 1; stroke-dasharray: 3 3; stroke-opacity: .7; }
+.pg-asset svg.chart line.ref-muted { stroke: var(--ed-muted); stroke-width: 1; stroke-dasharray: 3 3; stroke-opacity: .65; }
+.pg-asset svg.chart line.grid { stroke: var(--ed-rule); stroke-width: 1; }
+.pg-asset svg.chart rect.panel { fill: var(--ed-paper); stroke: var(--ed-rule); stroke-width: 1; }
+
+.pg-asset .am-note {
+  font-size: 12px;
+  color: var(--ed-muted);
+  margin: 8px 0 0;
+  line-height: 1.42;
+}
+
+/* ---------------------------------------------------------------- Compact Editorial Tables (NO 12-screen mobile card explosion!) */
+.pg-asset .ed-table-wrap {
+  border: 1px solid var(--ed-rule);
+  border-radius: 2px;
+  background: var(--ed-surface);
+}
+
+.pg-asset .ed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.pg-asset .ed-table caption {
+  padding: 7px 10px 5px;
+  background: var(--ed-paper);
+  border-bottom: 1px solid var(--ed-rule);
+  font-size: 12px;
+}
+
+/* Override ledger.css table.stack phone card-explosion so Asset tables remain compact horizontal-scroll ledgers */
+@media (max-width: 640px) {
+  .pg-asset table.ed-table.stack,
+  .pg-asset table.ed-table.stack thead,
+  .pg-asset table.ed-table.stack tbody,
+  .pg-asset table.ed-table.stack tr,
+  .pg-asset table.ed-table.stack th,
+  .pg-asset table.ed-table.stack td {
+    display: revert;
+    width: auto;
+  }
+  .pg-asset table.ed-table.stack {
+    display: table;
+    width: 100%;
+    min-width: 580px;
+  }
+  .pg-asset table.ed-table.stack thead {
+    display: table-header-group;
+  }
+  .pg-asset table.ed-table.stack tbody {
+    display: table-row-group;
+  }
+  .pg-asset table.ed-table.stack tr {
+    display: table-row;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .pg-asset table.ed-table.stack th,
+  .pg-asset table.ed-table.stack td {
+    display: table-cell;
+    padding: 6px 7px;
+    border-bottom: 1px solid var(--ed-rule);
+  }
+  .pg-asset table.ed-table.stack td::before {
+    content: none;
+    display: none;
+  }
+  .pg-asset table.ed-table.stack .opt {
+    display: table-cell;
+  }
+}
+
+.pg-asset .am-comm-cell {
+  min-width: 155px;
+}
+
+.pg-asset .am-comm-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pg-asset .am-comm-cell .nm {
+  font: 600 13px/1.25 var(--ed-font);
+  color: var(--ed-ink);
+}
+
+.pg-asset .am-comm-cell .nm a {
+  color: var(--ed-ink);
+  text-decoration: none;
+}
+
+.pg-asset .am-comm-cell .nm a:hover {
+  text-decoration: underline;
+  color: var(--ed-ok);
+}
+
+.pg-asset .am-comm-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.pg-asset .am-comm-links a,
+.pg-asset .am-link-btn {
+  color: var(--ed-slate);
+  text-decoration: none;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.pg-asset .am-comm-links a:hover,
+.pg-asset .am-link-btn:hover {
+  color: var(--ed-ink);
+  text-decoration: underline;
+}
+
+.pg-asset .am-brief-btn {
+  font: 600 11.5px/1.2 var(--ed-font);
+  color: var(--ed-ink);
+  background: var(--ed-paper-2);
+  border: 1px solid var(--ed-rule);
+  border-radius: 2px;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pg-asset .am-brief-btn:hover {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-paper);
+}
+
+.pg-asset .flag {
+  color: var(--ed-flag-text);
+  font-weight: 600;
+}
+
+.pg-asset .good {
+  color: var(--ed-ok);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- Inline Diverging CSS Bars (Capital % vs Plan) */
+.pg-asset .am-vbar-wrap {
+  position: relative;
+  height: 12px;
+  min-width: 96px;
+  background: var(--ed-paper-2);
+  border: 1px solid var(--ed-rule);
+  border-radius: 1px;
+}
+
+.pg-asset .am-vbar-zero {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 1px;
+  background: var(--ed-ink);
+  opacity: .55;
+}
+
+.pg-asset .am-vbar-fill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+}
+
+.pg-asset .am-vbar-fill.over { background: var(--ed-flag); }
+.pg-asset .am-vbar-fill.under { background: var(--ed-ok); }
+
+/* ---------------------------------------------------------------- AA-Compliant HTML/CSS GL Variance Matrix (costs.html) */
+.pg-asset table.am-gl-matrix th {
+  text-align: right;
+  white-space: normal;
+  line-height: 1.2;
+  min-width: 68px;
+  padding: 6px 6px;
+  vertical-align: bottom;
+}
+
+.pg-asset table.am-gl-matrix th:first-child {
+  text-align: left;
+  min-width: 150px;
+}
+
+.pg-asset table.am-gl-matrix td.mx-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 6px;
+  font-size: 12px;
+}
+
+/* WCAG AA >= 5.1:1 light semantic tints with dark ink text */
+.pg-asset td.mx-flag-1 { background: #FBF0EB; color: var(--ed-ink); }
+.pg-asset td.mx-flag-2 { background: #F8E8E1; color: var(--ed-flag-text); font-weight: 600; }
+.pg-asset td.mx-flag-3 { background: #F3D9CE; color: #7C3318; font-weight: 700; }
+.pg-asset td.mx-ok-1 { background: #EEF6F3; color: var(--ed-ink); }
+.pg-asset td.mx-ok-2 { background: #E2F0EB; color: var(--ed-ok); font-weight: 600; }
+.pg-asset td.mx-ok-3 { background: #CEE7DE; color: #0B5542; font-weight: 700; }
+.pg-asset td.mx-neu { background: var(--ed-surface); color: var(--ed-muted); }
+
+/* ---------------------------------------------------------------- Refi Cure Watchlist (debt.html) & Top Drivers (plan.html) */
+.pg-asset .am-watch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pg-asset .am-watch-item {
+  border: 1px solid var(--ed-rule);
+  border-left: 3px solid var(--ed-flag);
+  background: var(--ed-paper);
+  border-radius: 2px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.pg-asset .am-watch-item.warn { border-left-color: var(--ed-amber-dark); }
+.pg-asset .am-watch-item.good { border-left-color: var(--ed-ok); }
+
+.pg-asset .am-watch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 3px;
+}
+
+.pg-asset .am-watch-top strong {
+  font: 600 14px/1.25 var(--ed-serif);
+  color: var(--ed-ink);
+}
+
+.pg-asset .am-watch-metrics {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ed-ink);
+}
+
+.pg-asset .am-watch-sub {
+  font-size: 11.5px;
+  color: var(--ed-muted);
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------- Grouped Findings & Collapsible Lists */
+.pg-asset .am-group-callout {
+  border: 1px solid var(--ed-rule);
+  border-left: 3px solid var(--ed-slate);
+  background: var(--ed-paper-2);
+  border-radius: 2px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.pg-asset .am-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.pg-asset details.more {
+  margin-top: 10px;
+  border: 1px solid var(--ed-rule);
+  border-radius: 2px;
+  background: var(--ed-paper);
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+
+.pg-asset details.more summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ed-ink);
+}
+
+.pg-asset details.more ul.folded {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ---------------------------------------------------------------- Drawer Inner Polish */
+.pg-asset .am-dr-sec {
+  margin: 0 0 14px;
+}
+
+.pg-asset .am-dr-sec h3 {
+  font: 600 13px/1.3 var(--ed-font);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ed-muted);
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.pg-asset .am-dr-sec ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.pg-asset .am-dr-sec dl {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.pg-asset .am-dr-sec dt {
+  font-weight: 600;
+  color: var(--ed-ink);
+  margin-top: 6px;
+}
+
+.pg-asset .am-dr-sec dd {
+  margin: 2px 0 0;
+  color: var(--ed-muted);
+}
+
+.pg-asset .am-dr-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+/* ---------------------------------------------------------------- Mobile Touch Target Compliance (>= 44x44px) */
+@media (max-width: 768px) {
+  .pg-asset .ed-pill,
+  .pg-asset .ed-tab,
+  .pg-asset .ed-btn-quiet,
+  .pg-asset .am-brief-btn,
+  .pg-asset .ed-drawer-close,
+  .pg-asset .ed-dialog-close {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  .pg-asset .ed-table th button.ed-sort-btn {
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+  .pg-asset nav.views a,
+  .pg-asset nav.pages a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .pg-asset .am-comm-links a,
+  .pg-asset .am-link-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 4px;
+  }
+  .pg-asset details.more summary,
+  .pg-asset details.method summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.pg-asset [hidden] {
+  display: none !important;
+}

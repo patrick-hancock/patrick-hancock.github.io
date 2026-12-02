@@ -2,7 +2,7 @@
 const OV = JSON.parse(document.getElementById("ov-data").textContent);
 const PROPS = OV.rows;
 const META = OV.meta;
-const BY_ID = Object.fromEntries(PROPS.map(p => [p.id, p]));
+const BY_ID = Object.assign(Object.create(null), Object.fromEntries(PROPS.map(p => [p.id, p])));
 const M = "−";
 const MON = META.monthShort;  // e.g. "Oct 2026"
 const MON3 = META.mon3;  // e.g. "Oct"
@@ -129,13 +129,19 @@ function renderStrip() {
     }
   ];
 
-  document.getElementById("ovStrip").innerHTML = kpis.map(k => `
-    <button type="button" class="kpi-btn" role="tab" data-dom="${k.id}" aria-selected="${S.dom === k.id}">
+  const strip = document.getElementById("ovStrip");
+  const hadFocus = strip.contains(document.activeElement);
+  strip.innerHTML = kpis.map(k => `
+    <button type="button" class="kpi-btn" role="tab" data-dom="${k.id}" aria-selected="${S.dom === k.id}" tabindex="${S.dom === k.id ? "0" : "-1"}">
       <span class="kpi-lbl"><span>${k.lbl}</span><span class="kpi-chev" aria-hidden="true">▾</span></span>
       <span class="kpi-val ${k.cls}">${k.val}</span>
       <span class="kpi-sub">${k.sub}</span>
     </button>
   `).join("");
+  if (hadFocus) {
+    const activeBtn = strip.querySelector(`button[data-dom="${S.dom}"]`);
+    if (activeBtn) activeBtn.focus();
+  }
 }
 
 /* ---------- 2. SHARED CHART HELPERS ---------- */
@@ -587,7 +593,7 @@ function renderMatrix() {
 
 /* ---------- 5. SLIDE-OUT EXECUTIVE BRIEFING DRAWER ---------- */
 function openDrawer(cid) {
-  const p = BY_ID[cid];
+  const p = (cid && Object.prototype.hasOwnProperty.call(BY_ID, cid)) ? BY_ID[cid] : null;
   if (!p) return;
   S.activeId = cid;
   renderAll();
@@ -653,12 +659,12 @@ function openDrawer(cid) {
 
     <h3 class="dr-h3">Detail Pages</h3>
     <div class="dr-links">
-      <a class="pill" href="financials.html">Financials &rarr;</a>
-      <a class="pill" href="market-position.html">Market Position &rarr;</a>
-      <a class="pill" href="leasing.html">Leasing &rarr;</a>
-      <a class="pill" href="team.html">Staffing &rarr;</a>
-      <a class="pill" href="service.html">Repairs &amp; Service &rarr;</a>
-      <a class="pill" href="residents.html">Resident Experience &rarr;</a>
+      <a class="pill" href="financials.html?prop=${encodeURIComponent(p.id)}">Financials &rarr;</a>
+      <a class="pill" href="market-position.html?prop=${encodeURIComponent(p.id)}">Market Position &rarr;</a>
+      <a class="pill" href="leasing.html?prop=${encodeURIComponent(p.id)}">Leasing &rarr;</a>
+      <a class="pill" href="team.html?prop=${encodeURIComponent(p.id)}">Staffing &rarr;</a>
+      <a class="pill" href="service.html?prop=${encodeURIComponent(p.id)}">Repairs &amp; Service &rarr;</a>
+      <a class="pill" href="residents.html?prop=${encodeURIComponent(p.id)}">Resident Experience &rarr;</a>
       <a class="pill" href="../property/${p.id}.html">${esc(p.name)} property page &rarr;</a>
     </div>
   `;
@@ -693,10 +699,27 @@ function renderAll() {
     mk.map(m => `<option value="${esc(m)}">${esc(m)} (${PROPS.filter(p => p.market === m).length})</option>`).join("");
 })();
 
+const DOM_ORDER = Object.keys(DOMAINS);
 document.getElementById("ovStrip").addEventListener("click", e => {
   const b = e.target.closest("button[data-dom]");
   if (!b || b.dataset.dom === S.dom) return;
+  b.focus();
   S.dom = b.dataset.dom;
+  renderAll();
+});
+
+document.getElementById("ovStrip").addEventListener("keydown", e => {
+  const b = e.target.closest("button[data-dom]");
+  if (!b) return;
+  const i = DOM_ORDER.indexOf(b.dataset.dom);
+  let next = -1;
+  if (e.key === "ArrowRight") next = (i + 1) % DOM_ORDER.length;
+  else if (e.key === "ArrowLeft") next = (i - 1 + DOM_ORDER.length) % DOM_ORDER.length;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = DOM_ORDER.length - 1;
+  if (next < 0) return;
+  e.preventDefault();
+  S.dom = DOM_ORDER[next];
   renderAll();
 });
 
@@ -775,3 +798,7 @@ document.getElementById("openScope").addEventListener("click", () => dlg.showMod
 document.getElementById("closeScope").addEventListener("click", () => dlg.close());
 
 renderAll();
+const initProp = (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined")
+  ? new URLSearchParams(window.location.search).get("prop")
+  : null;
+if (initProp && Object.prototype.hasOwnProperty.call(BY_ID, initProp)) openDrawer(initProp);
