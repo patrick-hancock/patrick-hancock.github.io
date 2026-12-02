@@ -8,12 +8,12 @@ const MON = META.monthShort;  // e.g. "Oct 2026"
 const MON3 = META.mon3;  // e.g. "Oct"
 
 const DOMAINS = {
-  fin: { name: "Financials", href: "financials.html" },
-  mkt: { name: "Market Position", href: "market-position.html" },
-  ls:  { name: "Leasing", href: "leasing.html" },
-  st:  { name: "Staffing", href: "team.html" },
-  rs:  { name: "Repairs & Service", href: "service.html" },
-  re:  { name: "Resident Experience", href: "residents.html" }
+  fin: { name: "Financials", href: "financials" },
+  mkt: { name: "Market Position", href: "market-position" },
+  ls:  { name: "Leasing", href: "leasing" },
+  st:  { name: "Staffing", href: "team" },
+  rs:  { name: "Repairs & Service", href: "service" },
+  re:  { name: "Resident Experience", href: "residents" }
 };
 
 const S = { dom: "fin", win: "oct", market: "ALL", filter: "all", sortKey: "noi", sortDir: "asc", activeId: null };
@@ -178,15 +178,15 @@ function renderDivergingBars(el, items, cfg) {
     const v = cfg.val(p), y = padT + i * rowH, x = xOf(v);
     const bx = Math.min(x0, x), bw = Math.max(2, Math.abs(x - x0));
     const neg = v < 0;
-    const fill = neg ? "#B5532F" : "#0F6E56";
-    const tcol = neg ? "#A34A29" : "#0F6E56";
+    const fill = neg ? "#A84323" : "#145C4A";
+    const tcol = neg ? "#963A1D" : "#145C4A";
     const valX = neg ? bx - 5 : bx + bw + 5;
     const anc = neg ? "end" : "start";
     const act = S.activeId === p.id ? " active" : "";
     return `
       <g class="bar-row${act}" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
         <rect class="bar-bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent" />
-        <text x="${lblW - 8}" y="${y + 14.5}" text-anchor="end" font-size="11.5" font-weight="${cfg.bold(p) ? "600" : "400"}" fill="#2B2A27">${esc(p.name)}</text>
+        <text x="${lblW - 8}" y="${y + 14.5}" text-anchor="end" font-size="11.5" font-weight="${cfg.bold(p) ? "600" : "400"}" fill="#0F1D31">${esc(p.name)}</text>
         <rect x="${bx.toFixed(1)}" y="${y + 4.5}" width="${bw.toFixed(1)}" height="12" rx="1.5" fill="${fill}" />
         <text x="${valX.toFixed(1)}" y="${y + 14.5}" text-anchor="${anc}" font-size="11" font-weight="600" fill="${tcol}" style="font-variant-numeric:tabular-nums">${cfg.fmt(p, v)}</text>
       </g>
@@ -196,8 +196,8 @@ function renderDivergingBars(el, items, cfg) {
   el.innerHTML = `
     <svg class="ch-svg" viewBox="0 0 ${W} ${H}">
       ${rows}
-      <line x1="${x0.toFixed(1)}" y1="${padT - 2}" x2="${x0.toFixed(1)}" y2="${padT + items.length * rowH + 2}" stroke="#2B2A27" stroke-width="1" />
-      <text x="${x0.toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="10.5" fill="#5E5A51">${cfg.zeroLbl}</text>
+      <line x1="${x0.toFixed(1)}" y1="${padT - 2}" x2="${x0.toFixed(1)}" y2="${padT + items.length * rowH + 2}" stroke="#0F1D31" stroke-width="1" />
+      <text x="${x0.toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="10.5" fill="#46505C">${cfg.zeroLbl}</text>
     </svg>
   `;
 }
@@ -218,7 +218,7 @@ function renderPositiveBars(el, items, cfg) {
     return `
       <g class="bar-row${act}" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
         <rect class="bar-bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent" />
-        <text x="${lblW - 8}" y="${y + 14.5}" text-anchor="end" font-size="11.5" font-weight="${cfg.bold(p, v) ? "600" : "400"}" fill="#2B2A27">${esc(p.name)}</text>
+        <text x="${lblW - 8}" y="${y + 14.5}" text-anchor="end" font-size="11.5" font-weight="${cfg.bold(p, v) ? "600" : "400"}" fill="#0F1D31">${esc(p.name)}</text>
         <rect x="${plotL}" y="${y + 4.5}" width="${bw.toFixed(1)}" height="12" rx="1.5" fill="${fill}" />
         <text x="${(plotL + bw + 6).toFixed(1)}" y="${y + 14.5}" font-size="11" font-weight="600" fill="${tcol}" style="font-variant-numeric:tabular-nums">${cfg.fmt(p, v)}</text>
       </g>
@@ -226,8 +226,8 @@ function renderPositiveBars(el, items, cfg) {
   }).join("");
 
   const refLine = cfg.ref != null ? `
-    <line x1="${xOf(cfg.ref).toFixed(1)}" y1="${padT - 2}" x2="${xOf(cfg.ref).toFixed(1)}" y2="${padT + items.length * rowH + 2}" stroke="#2B2A27" stroke-width="1" stroke-dasharray="3 3" />
-    <text x="${xOf(cfg.ref).toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="10.5" fill="#5E5A51">${cfg.refLbl}</text>
+    <line x1="${xOf(cfg.ref).toFixed(1)}" y1="${padT - 2}" x2="${xOf(cfg.ref).toFixed(1)}" y2="${padT + items.length * rowH + 2}" stroke="#0F1D31" stroke-width="1" stroke-dasharray="3 3" />
+    <text x="${xOf(cfg.ref).toFixed(1)}" y="${H - 3}" text-anchor="middle" font-size="10.5" fill="#46505C">${cfg.refLbl}</text>
   ` : "";
 
   el.innerHTML = `<svg class="ch-svg" viewBox="0 0 ${W} ${H}">${rows}${refLine}</svg>`;
@@ -241,10 +241,10 @@ function renderQuadrant(el, items, cfg) {
   const x0 = xOf(0), y0 = yOf(0);
 
   const grid = [
-    ...cfg.xTicks.map(t => `<line x1="${xOf(t).toFixed(1)}" y1="${mT}" x2="${xOf(t).toFixed(1)}" y2="${mT + pH}" stroke="#E7E1D3" stroke-width="1" />
-      <text x="${xOf(t).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#5E5A51">${t > 0 ? "+" + t : t < 0 ? M + Math.abs(t) : "0"}</text>`),
-    ...cfg.yTicks.filter(t => t >= cfg.yMin && t <= cfg.yMax).map(t => `<line x1="${mL}" y1="${yOf(t).toFixed(1)}" x2="${mL + pW}" y2="${yOf(t).toFixed(1)}" stroke="#E7E1D3" stroke-width="1" />
-      <text x="${mL - 6}" y="${(yOf(t) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#5E5A51">${t > 0 ? "+" + t : t < 0 ? M + Math.abs(t) : "0"}${cfg.yUnit}</text>`)
+    ...cfg.xTicks.map(t => `<line x1="${xOf(t).toFixed(1)}" y1="${mT}" x2="${xOf(t).toFixed(1)}" y2="${mT + pH}" stroke="#D2D7DC" stroke-width="1" />
+      <text x="${xOf(t).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#46505C">${t > 0 ? "+" + t : t < 0 ? M + Math.abs(t) : "0"}</text>`),
+    ...cfg.yTicks.filter(t => t >= cfg.yMin && t <= cfg.yMax).map(t => `<line x1="${mL}" y1="${yOf(t).toFixed(1)}" x2="${mL + pW}" y2="${yOf(t).toFixed(1)}" stroke="#D2D7DC" stroke-width="1" />
+      <text x="${mL - 6}" y="${(yOf(t) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#46505C">${t > 0 ? "+" + t : t < 0 ? M + Math.abs(t) : "0"}${cfg.yUnit}</text>`)
   ].join("");
 
   const dots = items.map(p => {
@@ -254,10 +254,10 @@ function renderQuadrant(el, items, cfg) {
     const fill = cfg.color(p, xv, yv);
     const act = S.activeId === p.id ? " active" : "";
     const spec = cfg.labels[p.id];
-    const lbl = spec ? `<text x="${(cx + spec[0]).toFixed(1)}" y="${(cy + spec[1]).toFixed(1)}" text-anchor="${spec[2]}" font-size="10.5" font-weight="${p.tier === "priority" ? "600" : "400"}" fill="#2B2A27">${esc(p.short)}</text>` : "";
+    const lbl = spec ? `<text x="${(cx + spec[0]).toFixed(1)}" y="${(cy + spec[1]).toFixed(1)}" text-anchor="${spec[2]}" font-size="10.5" font-weight="${p.tier === "priority" ? "600" : "400"}" fill="#0F1D31">${esc(p.short)}</text>` : "";
     return `
       <g class="dot-g${act}" data-open="${p.id}" data-tip="${esc(cfg.tip(p, xv, yv))}" tabindex="0" role="button" aria-label="${esc(p.name)}">
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" fill-opacity="0.86" stroke="#FAF7F0" stroke-width="1.2" />
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" fill-opacity="0.86" stroke="#E3E6E8" stroke-width="1.2" />
         ${lbl}
       </g>
     `;
@@ -265,15 +265,15 @@ function renderQuadrant(el, items, cfg) {
 
   el.innerHTML = `
     <svg class="ch-svg" viewBox="0 0 ${W} ${H}">
-      <rect x="${mL}" y="${y0.toFixed(1)}" width="${(x0 - mL).toFixed(1)}" height="${(mT + pH - y0).toFixed(1)}" fill="#F8E8E1" fill-opacity="0.65" />
-      <rect x="${x0.toFixed(1)}" y="${mT}" width="${(mL + pW - x0).toFixed(1)}" height="${(y0 - mT).toFixed(1)}" fill="#E2F0EB" fill-opacity="0.55" />
+      <rect x="${mL}" y="${y0.toFixed(1)}" width="${(x0 - mL).toFixed(1)}" height="${(mT + pH - y0).toFixed(1)}" fill="#F5E2DC" fill-opacity="0.65" />
+      <rect x="${x0.toFixed(1)}" y="${mT}" width="${(mL + pW - x0).toFixed(1)}" height="${(y0 - mT).toFixed(1)}" fill="#DCEBE5" fill-opacity="0.55" />
       ${grid}
-      <line x1="${x0.toFixed(1)}" y1="${mT}" x2="${x0.toFixed(1)}" y2="${mT + pH}" stroke="#2B2A27" stroke-width="1" stroke-dasharray="3 3" />
-      <line x1="${mL}" y1="${y0.toFixed(1)}" x2="${mL + pW}" y2="${y0.toFixed(1)}" stroke="#2B2A27" stroke-width="1" stroke-dasharray="3 3" />
-      <text x="${mL + 6}" y="${mT + pH - 6}" font-size="10" font-weight="600" letter-spacing="0.05em" fill="#A34A29">DUAL PRESSURE</text>
-      <text x="${mL + pW - 6}" y="${mT + 12}" text-anchor="end" font-size="10" font-weight="600" letter-spacing="0.05em" fill="#0F6E56">ABOVE BOTH</text>
+      <line x1="${x0.toFixed(1)}" y1="${mT}" x2="${x0.toFixed(1)}" y2="${mT + pH}" stroke="#0F1D31" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="${mL}" y1="${y0.toFixed(1)}" x2="${mL + pW}" y2="${y0.toFixed(1)}" stroke="#0F1D31" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="${mL + 6}" y="${mT + pH - 6}" font-size="10" font-weight="600" letter-spacing="0.05em" fill="#963A1D">DUAL PRESSURE</text>
+      <text x="${mL + pW - 6}" y="${mT + 12}" text-anchor="end" font-size="10" font-weight="600" letter-spacing="0.05em" fill="#145C4A">ABOVE BOTH</text>
       ${dots}
-      <text x="${mL + pW / 2}" y="${H - 1}" text-anchor="middle" font-size="10.5" fill="#5E5A51">${cfg.xAxis}</text>
+      <text x="${mL + pW / 2}" y="${H - 1}" text-anchor="middle" font-size="10.5" fill="#46505C">${cfg.xAxis}</text>
     </svg>
   `;
   attachTip(el);
@@ -310,7 +310,7 @@ function renderStage() {
       yMax: Math.max(7, Math.ceil(Math.max(...yVals) / 2) * 2 + 2),
       xTicks: [-4, -2, 0, 2, 4, 6, 8], yTicks: [-18, -12, -6, 0, 6], yUnit: "%",
       xVal: p => p.occGap, yVal: noiPct, xAxis: "Occupancy vs. Local Market (pts)",
-      color: (p, x, y) => y > 0 ? "#0F6E56" : ((x < 0 && y < 0) || y <= -10 || p.ar90 > 0) ? "#B5532F" : "#6D675B",
+      color: (p, x, y) => y > 0 ? "#145C4A" : ((x < 0 && y < 0) || y <= -10 || p.ar90 > 0) ? "#A84323" : "#6D675B",
       tip: (p, x, y) => `${p.name} · ${fmtPct(y)} NOI · ${fmtPts(x)} pts occ${p.ar90 ? " · 90+ " + fmtK0(p.ar90, false) : ""}`,
       labels: {
         "CHO-02": [9, 3, "start"], "CHO-01": [9, 3, "start"], "BLA-03": [8, 3, "start"],
@@ -334,7 +334,7 @@ function renderStage() {
       xMin: -5.2, xMax: 8.4, yMin: -6.2, yMax: 11.5,
       xTicks: [-4, -2, 0, 2, 4, 6, 8], yTicks: [-6, -3, 0, 3, 6, 9], yUnit: "",
       xVal: p => p.occGap, yVal: p => p.renGap, xAxis: "Occupancy vs. Local Market (pts)",
-      color: (p, x, y) => (x < 0 && y < 0) ? "#B5532F" : (x > 0 && y > 0) ? "#0F6E56" : "#6D675B",
+      color: (p, x, y) => (x < 0 && y < 0) ? "#A84323" : (x > 0 && y > 0) ? "#145C4A" : "#6D675B",
       tip: (p, x, y) => `${p.name} · Occ ${fmtPts(x)} pts (${p.occ.toFixed(1)}%) · Ren ${fmtPts(y)} pts`,
       labels: {
         "FAR-01": [8, -5, "start"], "WAY-01": [8, 11, "start"], "BLA-03": [8, 3, "start"],
@@ -361,10 +361,10 @@ function renderStage() {
       return `
         <g class="bar-row${act}" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)} ${p.unleased} unleased">
           <rect class="bar-bg" x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent" />
-          <text x="${lblW - 8}" y="${y + 14.5}" text-anchor="end" font-size="11.5" font-weight="${p.unleased >= 17 ? "600" : "400"}" fill="#2B2A27">${esc(p.name)}</text>
-          <rect x="${plotL}" y="${y + 4.5}" width="${wVac.toFixed(1)}" height="12" rx="1.5" fill="#B5532F" />
-          <rect x="${(plotL + wVac).toFixed(1)}" y="${y + 4.5}" width="${wNtc.toFixed(1)}" height="12" rx="1.5" fill="#C28B37" />
-          <text x="${(plotL + wVac + wNtc + 6).toFixed(1)}" y="${y + 14.5}" font-size="11" font-weight="600" fill="${p.unleased >= 17 ? "#A34A29" : "#2B2A27"}" style="font-variant-numeric:tabular-nums">${p.unleased} (${p.vac}v/${p.ntc}n)</text>
+          <text x="${lblW - 8}" y="${y + 14.5}" text-anchor="end" font-size="11.5" font-weight="${p.unleased >= 17 ? "600" : "400"}" fill="#0F1D31">${esc(p.name)}</text>
+          <rect x="${plotL}" y="${y + 4.5}" width="${wVac.toFixed(1)}" height="12" rx="1.5" fill="#A84323" />
+          <rect x="${(plotL + wVac).toFixed(1)}" y="${y + 4.5}" width="${wNtc.toFixed(1)}" height="12" rx="1.5" fill="#7E5E22" />
+          <text x="${(plotL + wVac + wNtc + 6).toFixed(1)}" y="${y + 14.5}" font-size="11" font-weight="600" fill="${p.unleased >= 17 ? "#963A1D" : "#0F1D31"}" style="font-variant-numeric:tabular-nums">${p.unleased} (${p.vac}v/${p.ntc}n)</text>
         </g>
       `;
     }).join("");
@@ -377,23 +377,23 @@ function renderStage() {
     const apps = sub.reduce((a, p) => a + p.apps, 0);
     const leases = sub.reduce((a, p) => a + p.leases, 0);
     const stages = [
-      { lbl: "Leads", val: leads, pct: "100%", step: "", col: "#3E5C6E" },
-      { lbl: "Tours", val: tours, pct: (tours / Math.max(1, leads) * 100).toFixed(1) + "%", step: "Lead → Tour", col: "#B5532F" },
-      { lbl: "Applications", val: apps, pct: (apps / Math.max(1, tours) * 100).toFixed(1) + "%", step: "Tour → App", col: "#C28B37" },
-      { lbl: "New Leases", val: leases, pct: (leases / Math.max(1, apps) * 100).toFixed(1) + "%", step: "App → Lease", col: "#0F6E56" }
+      { lbl: "Leads", val: leads, pct: "100%", step: "", col: "#26354C" },
+      { lbl: "Tours", val: tours, pct: (tours / Math.max(1, leads) * 100).toFixed(1) + "%", step: "Lead → Tour", col: "#A84323" },
+      { lbl: "Applications", val: apps, pct: (apps / Math.max(1, tours) * 100).toFixed(1) + "%", step: "Tour → App", col: "#7E5E22" },
+      { lbl: "New Leases", val: leases, pct: (leases / Math.max(1, apps) * 100).toFixed(1) + "%", step: "App → Lease", col: "#145C4A" }
     ];
     const fw = 460, fh = 326, fPlotL = 94, fPlotW = 248;
     const stepH = 66, topY = 22;
     const fSvg = stages.map((st, i) => {
       const y = topY + i * stepH;
       const bw = Math.max(8, (st.val / Math.max(1, leads)) * fPlotW);
-      const dropNote = i === 1 ? `<text x="${(fPlotL + bw + 8).toFixed(1)}" y="${y + 34}" font-size="10.5" font-weight="600" fill="#A34A29">Main drop-off (${(100 - tours / Math.max(1, leads) * 100).toFixed(1)}% exit)</text>` : "";
+      const dropNote = i === 1 ? `<text x="${(fPlotL + bw + 8).toFixed(1)}" y="${y + 34}" font-size="10.5" font-weight="600" fill="#963A1D">Main drop-off (${(100 - tours / Math.max(1, leads) * 100).toFixed(1)}% exit)</text>` : "";
       return `
-        <text x="${fPlotL - 10}" y="${y + 21}" text-anchor="end" font-size="12" font-weight="600" fill="#2B2A27">${st.lbl}</text>
-        <rect x="${fPlotL}" y="${y + 6}" width="${fPlotW}" height="22" rx="2" fill="#E7E1D3" />
+        <text x="${fPlotL - 10}" y="${y + 21}" text-anchor="end" font-size="12" font-weight="600" fill="#0F1D31">${st.lbl}</text>
+        <rect x="${fPlotL}" y="${y + 6}" width="${fPlotW}" height="22" rx="2" fill="#D2D7DC" />
         <rect x="${fPlotL}" y="${y + 6}" width="${bw.toFixed(1)}" height="22" rx="2" fill="${st.col}" />
-        <text x="${(fPlotL + fPlotW + 10).toFixed(1)}" y="${y + 21}" font-size="12.5" font-weight="600" fill="#2B2A27" style="font-variant-numeric:tabular-nums">${st.val.toLocaleString()}</text>
-        <text x="${(fPlotL + fPlotW + 10).toFixed(1)}" y="${y + 35}" font-size="10.5" fill="#5E5A51">${i === 0 ? "12M volume" : st.pct + " " + st.step}</text>
+        <text x="${(fPlotL + fPlotW + 10).toFixed(1)}" y="${y + 21}" font-size="12.5" font-weight="600" fill="#0F1D31" style="font-variant-numeric:tabular-nums">${st.val.toLocaleString()}</text>
+        <text x="${(fPlotL + fPlotW + 10).toFixed(1)}" y="${y + 35}" font-size="10.5" fill="#46505C">${i === 0 ? "12M volume" : st.pct + " " + st.step}</text>
         ${dropNote}
       `;
     }).join("");
@@ -401,9 +401,9 @@ function renderStage() {
     R.innerHTML = `
       <svg class="ch-svg" viewBox="0 0 ${fw} ${fh}">
         ${fSvg}
-        <line x1="12" y1="${fh - 34}" x2="${fw - 12}" y2="${fh - 34}" stroke="#DDD6C5" stroke-width="1" />
-        <text x="12" y="${fh - 14}" font-size="11.5" font-weight="600" fill="#2B2A27">Overall Lead-to-Lease: ${l2lTot}%</text>
-        <text x="${fw - 12}" y="${fh - 14}" text-anchor="end" font-size="11" fill="#5E5A51">Avg response: ${META.respAvg.toFixed(2)} h</text>
+        <line x1="12" y1="${fh - 34}" x2="${fw - 12}" y2="${fh - 34}" stroke="#C5CACE" stroke-width="1" />
+        <text x="12" y="${fh - 14}" font-size="11.5" font-weight="600" fill="#0F1D31">Overall Lead-to-Lease: ${l2lTot}%</text>
+        <text x="${fw - 12}" y="${fh - 14}" text-anchor="end" font-size="11" fill="#46505C">Avg response: ${META.respAvg.toFixed(2)} h</text>
       </svg>
     `;
   }
@@ -412,8 +412,8 @@ function renderStage() {
     lm.textContent = `12M average · ${META.woMed.toFixed(1)} regional median`;
     renderPositiveBars(L, sub.slice().sort((a, b) => b.woTech - a.woTech), {
       val: p => p.woTech, ref: META.woMed, refLbl: `${META.woMed.toFixed(1)} med`, rightPad: 58,
-      color: (p, v) => v >= 22 ? "#B5532F" : v >= 19.5 ? "#C28B37" : "#6D675B",
-      tcol: (p, v) => v >= 22 ? "#A34A29" : "#2B2A27",
+      color: (p, v) => v >= 22 ? "#A84323" : v >= 19.5 ? "#7E5E22" : "#6D675B",
+      tcol: (p, v) => v >= 22 ? "#963A1D" : "#0F1D31",
       bold: (p, v) => v >= 22,
       fmt: (p, v) => v.toFixed(1)
     });
@@ -422,8 +422,8 @@ function renderStage() {
     rm.textContent = `${MON} · ${META.upfMed.toFixed(1)} median · Rust = open seat`;
     renderPositiveBars(R, sub.slice().sort((a, b) => (a.filled < a.auth ? -1 : 0) - (b.filled < b.auth ? -1 : 0) || b.upf - a.upf), {
       val: p => p.upf, ref: META.upfMed, refLbl: `${META.upfMed.toFixed(1)} med`, rightPad: 96,
-      color: (p, v) => p.filled < p.auth ? "#B5532F" : v >= 33 ? "#C28B37" : "#6D675B",
-      tcol: (p, v) => p.filled < p.auth ? "#A34A29" : "#2B2A27",
+      color: (p, v) => p.filled < p.auth ? "#A84323" : v >= 33 ? "#7E5E22" : "#6D675B",
+      tcol: (p, v) => p.filled < p.auth ? "#963A1D" : "#0F1D31",
       bold: (p, v) => p.filled < p.auth || v >= 33,
       fmt: (p, v) => p.filled < p.auth ? `${v.toFixed(1)} · ${p.filled}/${p.auth} open` : v.toFixed(1)
     });
@@ -433,8 +433,8 @@ function renderStage() {
     lm.textContent = `12M GL 6010–6110 · $${META.repAvg.toLocaleString()} avg`;
     renderPositiveBars(L, sub.slice().sort((a, b) => b.repCpu1y - a.repCpu1y), {
       val: p => p.repCpu1y, ref: META.repAvg, refLbl: `$${META.repAvg.toLocaleString()} avg`, rightPad: 62,
-      color: (p, v) => v >= 1100 ? "#B5532F" : v >= 950 ? "#C28B37" : "#6D675B",
-      tcol: (p, v) => v >= 1100 ? "#A34A29" : "#2B2A27",
+      color: (p, v) => v >= 1100 ? "#A84323" : v >= 950 ? "#7E5E22" : "#6D675B",
+      tcol: (p, v) => v >= 1100 ? "#963A1D" : "#0F1D31",
       bold: (p, v) => v >= 1100,
       fmt: (p, v) => "$" + v.toLocaleString()
     });
@@ -443,8 +443,8 @@ function renderStage() {
     rm.textContent = `${META.asOf} · Rust = urgent or >7 days`;
     renderPositiveBars(R, sub.slice().sort((a, b) => (b.urgWo * 20 + b.maxAge * 2 + b.openWo) - (a.urgWo * 20 + a.maxAge * 2 + a.openWo)), {
       val: p => p.openWo, ref: null, rightPad: 96,
-      color: (p, v) => (p.urgWo > 0 || p.maxAge > 7) ? "#B5532F" : "#6D675B",
-      tcol: (p, v) => (p.urgWo > 0 || p.maxAge > 7) ? "#A34A29" : "#2B2A27",
+      color: (p, v) => (p.urgWo > 0 || p.maxAge > 7) ? "#A84323" : "#6D675B",
+      tcol: (p, v) => (p.urgWo > 0 || p.maxAge > 7) ? "#963A1D" : "#0F1D31",
       bold: (p, v) => p.urgWo > 0 || p.maxAge > 7,
       fmt: (p, v) => {
         const tags = [];
@@ -468,8 +468,8 @@ function renderStage() {
     rm.textContent = "% of mentions · Rust = Maint · Slate = Noise · Ochre = Mgmt";
     renderPositiveBars(R, sub.slice().sort((a, b) => b.topThemePct - a.topThemePct), {
       val: p => p.topThemePct, ref: null, rightPad: 112,
-      color: (p) => p.topTheme === "Maintenance" ? "#B5532F" : p.topTheme === "Management" ? "#C28B37" : "#3E5C6E",
-      tcol: (p) => p.topTheme === "Maintenance" ? "#A34A29" : "#2B2A27",
+      color: (p) => p.topTheme === "Maintenance" ? "#A84323" : p.topTheme === "Management" ? "#7E5E22" : "#26354C",
+      tcol: (p) => p.topTheme === "Maintenance" ? "#963A1D" : "#0F1D31",
       bold: (p) => p.sent < 3.2 || p.sentOut,
       fmt: (p, v) => `${v.toFixed(1)}% ${p.topTheme}`
     });
@@ -659,13 +659,13 @@ function openDrawer(cid) {
 
     <h3 class="dr-h3">Detail Pages</h3>
     <div class="dr-links">
-      <a class="pill" href="financials.html?prop=${encodeURIComponent(p.id)}">Financials &rarr;</a>
-      <a class="pill" href="market-position.html?prop=${encodeURIComponent(p.id)}">Market Position &rarr;</a>
-      <a class="pill" href="leasing.html?prop=${encodeURIComponent(p.id)}">Leasing &rarr;</a>
-      <a class="pill" href="team.html?prop=${encodeURIComponent(p.id)}">Staffing &rarr;</a>
-      <a class="pill" href="service.html?prop=${encodeURIComponent(p.id)}">Repairs &amp; Service &rarr;</a>
-      <a class="pill" href="residents.html?prop=${encodeURIComponent(p.id)}">Resident Experience &rarr;</a>
-      <a class="pill" href="../property/${p.id}.html">${esc(p.name)} property page &rarr;</a>
+      <a class="pill" href="financials?prop=${encodeURIComponent(p.id)}">Financials &rarr;</a>
+      <a class="pill" href="market-position?prop=${encodeURIComponent(p.id)}">Market Position &rarr;</a>
+      <a class="pill" href="leasing?prop=${encodeURIComponent(p.id)}">Leasing &rarr;</a>
+      <a class="pill" href="team?prop=${encodeURIComponent(p.id)}">Staffing &rarr;</a>
+      <a class="pill" href="service?prop=${encodeURIComponent(p.id)}">Repairs &amp; Service &rarr;</a>
+      <a class="pill" href="residents?prop=${encodeURIComponent(p.id)}">Resident Experience &rarr;</a>
+      <a class="pill" href="../property/${p.id}">${esc(p.name)} property page &rarr;</a>
     </div>
   `;
 

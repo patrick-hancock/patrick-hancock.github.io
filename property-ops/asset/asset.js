@@ -156,8 +156,8 @@
     }
     if (includeLinks && c.cid && hasOwn.call(propMap, c.cid)) {
       html.push('<div class="am-dr-links">');
-      html.push('<a class="ed-btn-quiet" href="../property/' + esc(c.cid) + '.html">Open Property Workspace &rarr;</a>');
-      html.push('<a class="ed-btn-quiet" href="../regional/financials.html?prop=' + esc(c.cid) + '">Inspect GL in Regional Financials &rarr;</a>');
+      html.push('<a class="ed-btn-quiet" href="../property/' + esc(c.cid) + "">Open Property Workspace &rarr;</a>');
+      html.push('<a class="ed-btn-quiet" href="../regional/financials?prop=' + esc(c.cid) + '">Inspect GL in Regional Financials &rarr;</a>');
       html.push("</div>");
     }
     return html.join("");
@@ -202,9 +202,9 @@
     }
 
     html.push('<div class="am-dr-links">');
-    html.push('<a class="ed-btn-quiet" href="../property/' + esc(p.cid) + '.html">Open Property Workspace &rarr;</a>');
-    html.push('<a class="ed-btn-quiet" href="../regional/financials.html?prop=' + esc(p.cid) + '">Regional Financials (GL) &rarr;</a>');
-    html.push('<a class="ed-btn-quiet" href="../regional/leasing.html?prop=' + esc(p.cid) + '">Regional Leasing &rarr;</a>');
+    html.push('<a class="ed-btn-quiet" href="../property/' + esc(p.cid) + "">Open Property Workspace &rarr;</a>');
+    html.push('<a class="ed-btn-quiet" href="../regional/financials?prop=' + esc(p.cid) + '">Regional Financials (GL) &rarr;</a>');
+    html.push('<a class="ed-btn-quiet" href="../regional/leasing?prop=' + esc(p.cid) + '">Regional Leasing &rarr;</a>');
     html.push("</div>");
 
     openDrawer(p.name, p.mkt + " · " + p.ptypeLbl + " · " + p.units + " units", html.join(""), triggerEl);

@@ -12,8 +12,8 @@ const RS_VOL = RS_DATA.vol;
 const RS_COMP = RS_DATA.comp;
 // The five spend series keep their approved names and colours; the build stops if the five largest spend categories in the data change.
 const RS_CATS6 = ["Heating and cooling", "Plumbing", "Appliance", "Flooring and paint", "Roof leak", `Other ${RS_META.otherN} categories`];
-const CAT_COL6 = ["#3E5C6E", "#4F8A7B", "#C28B37", "#8E6E53", "#B5532F", "#B0A48E"];
-const OPEN_PAL = ["#3E5C6E", "#4F8A7B", "#C28B37", "#8E6E53", "#7A5C75", "#B5532F", "#6D837B", "#B0A48E"];
+const CAT_COL6 = ["#26354C", "#4F8A7B", "#7E5E22", "#8E6E53", "#A84323", "#B0A48E"];
+const OPEN_PAL = ["#26354C", "#4F8A7B", "#7E5E22", "#8E6E53", "#7A5C75", "#A84323", "#6D837B", "#B0A48E"];
 
 let curTab = "open";
 let curProp = "ALL";
@@ -101,14 +101,14 @@ function renderOpen() {
   const tot = rows.length || 1;
   document.getElementById("rsAging").innerHTML = `
     <div class="age-bar">
-      ${b0 ? `<div class="age-seg" style="flex:${b0};background:#0F6E56;color:#FAF7F0" title="${b0} at 0–2 days">${b0}</div>` : ""}
-      ${b1 ? `<div class="age-seg" style="flex:${b1};background:#C28B37;color:#FAF7F0" title="${b1} at 3–7 days">${b1}</div>` : ""}
-      ${b2 ? `<div class="age-seg" style="flex:${b2};background:#B5532F;color:#FAF7F0" title="${b2} over 7 days">${b2}</div>` : ""}
+      ${b0 ? `<div class="age-seg" style="flex:${b0};background:#145C4A;color:#E3E6E8" title="${b0} at 0–2 days">${b0}</div>` : ""}
+      ${b1 ? `<div class="age-seg" style="flex:${b1};background:#7E5E22;color:#E3E6E8" title="${b1} at 3–7 days">${b1}</div>` : ""}
+      ${b2 ? `<div class="age-seg" style="flex:${b2};background:#A84323;color:#E3E6E8" title="${b2} over 7 days">${b2}</div>` : ""}
     </div>
     <ul class="legend-row" style="margin:0 0 12px">
-      <li><span class="sw" style="background:#0F6E56"></span>0–2 days: <b>${b0}</b></li>
-      <li><span class="sw" style="background:#C28B37"></span>3–7 days: <b>${b1}</b></li>
-      <li><span class="sw" style="background:#B5532F"></span>Over 7 days: <b style="color:var(--flag-text)">${b2}</b></li>
+      <li><span class="sw" style="background:#145C4A"></span>0–2 days: <b>${b0}</b></li>
+      <li><span class="sw" style="background:#7E5E22"></span>3–7 days: <b>${b1}</b></li>
+      <li><span class="sw" style="background:#A84323"></span>Over 7 days: <b style="color:var(--flag-text)">${b2}</b></li>
     </ul>
   `;
 
@@ -184,9 +184,9 @@ function renderSankey() {
   const totAct = rows.reduce((s, r) => s + r.open + r.in_progress + r.awaiting_parts + r.on_hold, 0);
   const totCanc = rows.reduce((s, r) => s + r.cancel, 0);
   const outs = [
-    {key: "complete", label: "Completed", val: totComp, col: "#0F6E56"},
-    {key: "active", label: "Still Open / Active", val: totAct, col: "#C28B37"},
-    {key: "cancel", label: "Cancelled", val: totCanc, col: "#B5532F"},
+    {key: "complete", label: "Completed", val: totComp, col: "#145C4A"},
+    {key: "active", label: "Still Open / Active", val: totAct, col: "#7E5E22"},
+    {key: "cancel", label: "Cancelled", val: totCanc, col: "#A84323"},
   ].filter(o => o.val > 0);
 
   const gapC = 6;
@@ -224,7 +224,7 @@ function renderSankey() {
   labelsSvg += `<text x="${x2 + barW}" y="18" text-anchor="end" style="font:600 11px var(--font);letter-spacing:.06em;text-transform:uppercase;fill:var(--ink-2)">3. OUTCOME (${RS_META.snapMd.toUpperCase()})</text>`;
 
   // Left node
-  nodesSvg += `<rect x="${x0}" y="${topY}" width="${barW}" height="${leftH}" fill="#2B2A27" rx="1"/>`;
+  nodesSvg += `<rect x="${x0}" y="${topY}" width="${barW}" height="${leftH}" fill="#0F1D31" rx="1"/>`;
   labelsSvg += pillLabel(x0 - 10, topY + leftH/2, `All Received`, `${total.toLocaleString()}`, "end");
 
   let leftCur = topY;
@@ -292,8 +292,8 @@ function pillLabel(x, y, title, val, anchor, dim) {
   const tx = anchor === "end" ? x - 7 : x + 7;
   const op = dim ? 0.45 : 1;
   return `<g opacity="${op}">
-    <rect x="${rx.toFixed(1)}" y="${(y - 10).toFixed(1)}" width="${approxW.toFixed(1)}" height="20" rx="2" fill="#FAF7F0" fill-opacity="0.95" stroke="#DDD6C5" stroke-width="1"/>
-    <text x="${tx.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}" style="font:600 11.5px var(--font);fill:#2B2A27">${esc(title)} <tspan style="font-weight:400;fill:#5E5A51">${esc(val)}</tspan></text>
+    <rect x="${rx.toFixed(1)}" y="${(y - 10).toFixed(1)}" width="${approxW.toFixed(1)}" height="20" rx="2" fill="#E3E6E8" fill-opacity="0.95" stroke="#C5CACE" stroke-width="1"/>
+    <text x="${tx.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}" style="font:600 11.5px var(--font);fill:#0F1D31">${esc(title)} <tspan style="font-weight:400;fill:#46505C">${esc(val)}</tspan></text>
   </g>`;
 }
 
@@ -330,8 +330,8 @@ function renderPerf() {
     let svg = "";
     for (let t = 0; t <= 4; t++) {
       const v = mx * t / 4;
-      svg += `<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#DDD6C5"/>`;
-      svg += `<text x="${L-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" style="font:11px var(--font);fill:#5E5A51">${fmtK(v)}</text>`;
+      svg += `<line x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#C5CACE"/>`;
+      svg += `<text x="${L-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" style="font:11px var(--font);fill:#46505C">${fmtK(v)}</text>`;
     }
     pts.forEach((p, i) => {
       const x = L + i * bw + Math.max(2, bw * 0.14);
@@ -344,7 +344,7 @@ function renderPerf() {
         acc += val;
       });
       if (pts.length <= 12 || i % 2 === 0 || i === pts.length - 1) {
-        svg += `<text x="${(x + w/2).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:10.5px var(--font);fill:#5E5A51">${esc(p.l)}</text>`;
+        svg += `<text x="${(x + w/2).toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:10.5px var(--font);fill:#46505C">${esc(p.l)}</text>`;
       }
     });
     document.getElementById("rsSpendSvg").innerHTML = `<svg class="ch-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Repair spend by category">${svg}</svg>`;
@@ -390,8 +390,8 @@ function renderPerf() {
   const diffPct = priSum ? ((curSum - priSum) / priSum * 100) : 0;
   const sign = diffPct >= 0 ? "+" : "−";
   document.getElementById("rsVolLeg").innerHTML = `
-    <li><span class="sw" style="background:#3E5C6E"></span>Current (${vol.span}): <b>${curSum.toLocaleString()}</b></li>
-    <li><span class="sw" style="background:#B5532F;height:3px"></span>Same dates last year: <b>${priSum.toLocaleString()}</b></li>
+    <li><span class="sw" style="background:#26354C"></span>Current (${vol.span}): <b>${curSum.toLocaleString()}</b></li>
+    <li><span class="sw" style="background:#A84323;height:3px"></span>Same dates last year: <b>${priSum.toLocaleString()}</b></li>
   `;
   const W = 540, H = 220, L = 42, R = 12, T = 14, B = 28;
   const mxV = Math.max(...vpts.flatMap(p => [p.c, p.p]), 1) * 1.15;
@@ -400,26 +400,26 @@ function renderPerf() {
   let vsvg = "";
   for (let t = 0; t <= 4; t++) {
     const v = mxV * t / 4;
-    vsvg += `<line x1="${L}" x2="${W-R}" y1="${Yv(v).toFixed(1)}" y2="${Yv(v).toFixed(1)}" stroke="#DDD6C5"/>`;
-    vsvg += `<text x="${L-6}" y="${(Yv(v)+4).toFixed(1)}" text-anchor="end" style="font:11px var(--font);fill:#5E5A51">${Math.round(v)}</text>`;
+    vsvg += `<line x1="${L}" x2="${W-R}" y1="${Yv(v).toFixed(1)}" y2="${Yv(v).toFixed(1)}" stroke="#C5CACE"/>`;
+    vsvg += `<text x="${L-6}" y="${(Yv(v)+4).toFixed(1)}" text-anchor="end" style="font:11px var(--font);fill:#46505C">${Math.round(v)}</text>`;
   }
   const linePts = [];
   vpts.forEach((p, i) => {
     const x = L + i * bw + Math.max(1, bw * 0.16);
     const w = Math.max(4, bw * 0.68);
     const cx = L + i * bw + bw / 2;
-    vsvg += `<rect x="${x.toFixed(1)}" y="${Yv(p.c).toFixed(1)}" width="${w.toFixed(1)}" height="${(H - B - Yv(p.c)).toFixed(1)}" fill="#3E5C6E" opacity="0.82"><title>${p.l}: ${p.c} orders (last year: ${p.p})</title></rect>`;
+    vsvg += `<rect x="${x.toFixed(1)}" y="${Yv(p.c).toFixed(1)}" width="${w.toFixed(1)}" height="${(H - B - Yv(p.c)).toFixed(1)}" fill="#26354C" opacity="0.82"><title>${p.l}: ${p.c} orders (last year: ${p.p})</title></rect>`;
     linePts.push(`${cx.toFixed(1)},${Yv(p.p).toFixed(1)}`);
     const showLbl = vpts.length <= 12 || i % 5 === 0 || i === vpts.length - 1;
     if (showLbl) {
-      vsvg += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:10.5px var(--font);fill:#5E5A51">${esc(p.l)}</text>`;
+      vsvg += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" style="font:10.5px var(--font);fill:#46505C">${esc(p.l)}</text>`;
     }
   });
-  vsvg += `<polyline fill="none" stroke="#B5532F" stroke-width="2.2" points="${linePts.join(" ")}"/>`;
+  vsvg += `<polyline fill="none" stroke="#A84323" stroke-width="2.2" points="${linePts.join(" ")}"/>`;
   if (vpts.length <= 12) {
     vpts.forEach((p, i) => {
       const cx = L + i * bw + bw / 2;
-      vsvg += `<circle cx="${cx.toFixed(1)}" cy="${Yv(p.p).toFixed(1)}" r="3.5" fill="#FAF7F0" stroke="#B5532F" stroke-width="2"><title>Last year ${p.l}: ${p.p}</title></circle>`;
+      vsvg += `<circle cx="${cx.toFixed(1)}" cy="${Yv(p.p).toFixed(1)}" r="3.5" fill="#E3E6E8" stroke="#A84323" stroke-width="2"><title>Last year ${p.l}: ${p.p}</title></circle>`;
     });
   }
   document.getElementById("rsVolSvg").innerHTML = `<svg class="ch-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Work order volume vs prior year">${vsvg}</svg>`;
