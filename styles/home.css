@@ -67,7 +67,7 @@
 .theme-home .home-career, .theme-home .home-selected { min-width: 0; }
 .theme-home .home-career__main { min-width: 0; }
 .theme-home .home-career__grid { display: grid; gap: var(--space-4); }
-.theme-home .home-career__text { max-width: 82ch; color: var(--fg-muted); }
+.theme-home .home-career__text { max-width: none; color: var(--fg-muted); }
 .theme-home .home-steps { display: grid; gap: 0; border-left: 2px solid var(--ui-border-strong); margin-left: var(--space-1); }
 .theme-home .home-steps__item { position: relative; display: grid; gap: var(--space-1); padding: var(--space-2) 0 var(--space-3) var(--space-4); }
 .theme-home .home-steps__item::before { content: ""; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-page); border: 2px solid var(--fg-accent); }
@@ -80,18 +80,41 @@
   .theme-home .home-steps__item::before { left: 0; top: -8px; }
 }
 
-/* 4. Selected Work: three cards with shared edges; the "View project" lines share a baseline. */
+/* 4. Featured Work + compact Other Selected Work cards in one unified band. */
+.theme-home .home-featured__stage { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); padding: var(--space-5); border-radius: var(--radius); background: var(--ground-navy); color: var(--bg-page); align-items: center; }
+@media (min-width: 960px) { .theme-home .home-featured__stage { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr); gap: var(--space-6); padding: var(--space-5) var(--space-6); } }
+.theme-home .home-featured__copy { display: grid; gap: var(--space-2); justify-items: start; }
+.theme-home .home-featured__eyebrow { font-size: 0.75rem; line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--border-subtle); }
+.theme-home .home-featured__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl); line-height: var(--leading-2xl); letter-spacing: var(--tracking-display); color: var(--bg-page); }
+.theme-home .home-featured__summary { font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--border-subtle); max-width: 52ch; }
+.theme-home .home-featured__meta { margin-top: var(--space-1); font-size: var(--text-sm); font-weight: 600; color: var(--bg-page); }
+.theme-home .home-featured__seats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.theme-home .home-featured__seats li { padding: 3px var(--space-2); font-size: 0.8125rem; line-height: 1.3; color: var(--bg-page); border: 1px solid rgb(245 242 236 / 0.28); border-radius: var(--radius); background: rgb(245 242 236 / 0.06); }
+.theme-home .home-featured__stage :focus-visible { outline-color: var(--bg-page); }
+.theme-home .home-featured__frame { display: block; border-radius: calc(var(--radius) + 2px); overflow: hidden; border: 1px solid rgb(245 242 236 / 0.22); background: var(--bg-surface); box-shadow: 0 18px 40px rgb(0 0 0 / 0.38); text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.theme-home .home-featured__frame:hover { transform: translateY(-3px); border-color: var(--ui-brass); box-shadow: 0 22px 46px rgb(0 0 0 / 0.48); }
+.theme-home .home-featured__bar { display: flex; align-items: center; gap: var(--space-3); padding: 8px 12px; background: var(--ground-charcoal); border-bottom: 1px solid rgb(245 242 236 / 0.12); }
+.theme-home .home-featured__dots { display: inline-flex; gap: 5px; }
+.theme-home .home-featured__dots span { width: 8px; height: 8px; border-radius: 50%; background: rgb(245 242 236 / 0.35); }
+.theme-home .home-featured__url { font-size: 11px; line-height: 1; letter-spacing: 0.03em; color: var(--border-subtle); }
+.theme-home .home-featured__img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .theme-home .home-featured__frame { transition: none; } }
+
+/* Compact horizontal "Other Selected Work" cards directly under Kestrel Valley. */
 .theme-home .home-selected__title { display: flex; align-items: center; }
+.theme-home .home-other__title { margin-top: var(--space-5); margin-bottom: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); }
 .theme-home .home-cards { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
-@media (min-width: 768px) { .theme-home .home-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .theme-home .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .theme-home .home-card { display: flex; min-width: 0; }
-.theme-home .home-card__link { display: flex; flex-direction: column; width: 100%; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); overflow: hidden; color: var(--fg-default); text-decoration: none; }
+.theme-home .home-card__link { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); overflow: hidden; color: var(--fg-default); text-decoration: none; }
+@media (min-width: 560px) { .theme-home .home-card__link { grid-template-columns: 200px minmax(0, 1fr); align-items: stretch; } }
 .theme-home .home-card__link:hover { border-color: var(--fg-accent); }
-.theme-home .home-card__img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border-subtle); }
-.theme-home .home-card__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-2); padding: var(--space-3); }
-.theme-home .home-card__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: var(--leading-lg); }
+.theme-home .home-card__img { width: 100%; height: 100%; min-height: 128px; max-height: 150px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border-subtle); }
+@media (min-width: 560px) { .theme-home .home-card__img { max-height: none; border-bottom: 0; border-right: 1px solid var(--border-subtle); } }
+.theme-home .home-card__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+.theme-home .home-card__title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-base); line-height: var(--leading-base); }
 .theme-home .home-card__line { color: var(--fg-muted); font-size: var(--text-sm); line-height: var(--leading-sm); }
-.theme-home .home-card__cta { margin-top: auto; padding-top: var(--space-2); color: var(--fg-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.theme-home .home-card__cta { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-sm); color: var(--fg-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* 5. Connect band: charcoal ground, full width of the window (the box-shadow and clip-path carry the ground past the
    page container without causing horizontal scroll). */
