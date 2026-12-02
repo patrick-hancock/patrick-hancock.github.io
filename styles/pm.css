@@ -6,7 +6,7 @@
 .theme-pm main a:hover { color: var(--fg-accent-hover); }
 
 /* Hero: concise executive positioning + full-width architectural portfolio footprint ledger. */
-.theme-pm [data-section="hero"] { border-top: 0; padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.theme-pm [data-section="hero"] { padding-top: var(--space-4); padding-bottom: var(--space-4); }
 .theme-pm [data-hero-copy] > h1 { max-width: 34ch; text-wrap: balance; }
 .theme-pm [data-hero-copy] > p { max-width: 68ch; font-size: var(--text-base); line-height: var(--leading-base); color: var(--fg-muted); margin-top: var(--space-2); }
 @media (min-width: 768px) { .theme-pm [data-hero-copy] > p { font-size: var(--text-lg); line-height: var(--leading-lg); } }
@@ -67,13 +67,14 @@
 /* Resume download at the right end of the breadcrumb row (Patrick, 2026-11-23). Below 768 px it sits under the
    breadcrumbs. The breadcrumb partial is shared, so the link lives in this page and is positioned here. */
 .theme-pm main:has(> [data-resume-top]) { position: relative; }
-.theme-pm [data-resume-top] { margin: var(--space-3) 0 0; }
+.theme-pm [data-resume-top] { margin: var(--space-2) 0 var(--space-3); }
 .theme-pm [data-resume-top] a { display: inline-flex; align-items: center; min-height: 32px; padding-inline: var(--space-3); background: var(--fill-accent); color: var(--fg-on-accent); border-radius: var(--radius); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
 .theme-pm [data-resume-top] a:hover { background: var(--fill-accent-hover); color: var(--fg-on-accent); }
 @media (min-width: 768px) {
-  /* top: main's padding (48) + breadcrumb list offset (24) - half the 8 px height difference (button 32, row 24). */
+  /* top: main's padding (48) + breadcrumb list offset (24) - 4 px centers the 32 px button on the 24 px breadcrumb row;
+     padding-bottom on .breadcrumbs keeps the section divider 12 px clear below the button. */
   .theme-pm [data-resume-top] { position: absolute; top: calc(var(--space-6) + 20px); right: var(--page-margin); margin: 0; }
-  .theme-pm main:has(> [data-resume-top]) .breadcrumbs { padding-right: 13rem; }
+  .theme-pm main:has(> [data-resume-top]) .breadcrumbs { padding-right: 13rem; padding-bottom: var(--space-3); }
 }
 
 /* Property management resume page (resume-property-management.html, D-043): heading and Download PDF button on one line
